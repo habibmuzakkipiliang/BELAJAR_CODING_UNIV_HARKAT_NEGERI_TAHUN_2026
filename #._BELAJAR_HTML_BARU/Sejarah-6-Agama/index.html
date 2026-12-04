@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- ===================================================================
+       JEJAK 6 AGAMA DI NUSANTARA — index.html
+       -------------------------------------------------------------------
+       Teknologi: HTML5 + CSS3 (style.css) + Bootstrap 5 (CDN, CSS saja)
+       Tanpa JavaScript sama sekali (menu & tema memakai trik CSS :has()).
+       Cara edit cepat:
+         - Ganti nama/judul  -> cari "Judul Website" di bawah
+         - Ganti warna tema  -> buka style.css bagian 1 & 2
+         - Tambah agama      -> copy salah satu blok <article class="religion">
+  ==================================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Judul Website (boleh diubah) -->
+  <title>Jejak 6 Agama di Nusantara — Sejarah Lengkap Islam, Protestan, Katolik, Hindu, Buddha & Khonghucu</title>
+  <meta name="description" content="Sejarah lengkap 6 agama di Indonesia: Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Khonghucu. Lengkap dengan tuhan, kitab suci, teori kedatangan, tujuan, strategi penyebaran, dan daerah mayoritas.">
+  <meta name="author" content="Habib Muzakki Piliang">
+  <meta name="keywords" content="sejarah 6 agama Indonesia, Islam, Kristen Protestan, Katolik, Hindu, Buddha, Khonghucu, kitab suci, toleransi">
+  <meta name="theme-color" content="#7c3aed">
+
+  <!-- Font (boleh dihapus bila ingin lebih ringan lagi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (CSS saja — tanpa JS) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS kita sendiri (selalu diletakkan setelah Bootstrap) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================================
+     KONTROL TEMA (3 pilihan) — TANPA JAVASCRIPT
+     Radio di bawah harus berada di awal <body> agar selektor :has() bekerja.
+     Label-nya (lihat header) yang diklik pengguna.
+===================================================================== -->
+<input class="theme-input" type="radio" name="theme" id="t-auto" checked>
+<input class="theme-input" type="radio" name="theme" id="t-light">
+<input class="theme-input" type="radio" name="theme" id="t-dark">
+
+<!-- =====================================================================
+     HEADER / NAVIGASI
+===================================================================== -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+
+      <!-- Logo / nama website -->
+      <a class="brand" href="#atas">
+        <span class="brand-mark">6</span>
+        <span class="brand-text">
+          Jejak 6 Agama
+          <small>Nusantara</small>
+        </span>
+      </a>
+
+      <!-- Tombol menu (muncul di HP) -->
+      <input class="nav-toggle" type="checkbox" id="navToggle" hidden>
+      <label class="nav-toggle-btn" for="navToggle">☰ Menu</label>
+
+      <!-- Menu utama -->
+      <ul class="nav-menu">
+        <li><a href="#ringkasan">Ringkasan</a></li>
+        <li><a href="#agama">6 Agama</a></li>
+        <li><a href="#demografi">Demografi</a></li>
+        <li><a href="#kesimpulan">Kesimpulan</a></li>
+        <li><a href="#pembuat">Pembuat</a></li>
+      </ul>
+
+      <!-- Pengubah tema: Otomatis / Terang / Gelap -->
+      <div class="theme-switch" role="group" aria-label="Pilihan tema warna">
+        <label for="t-auto"  title="Ikuti pengaturan perangkat">Otomatis</label>
+        <label for="t-light" title="Selalu terang">Terang</label>
+        <label for="t-dark"  title="Selalu gelap">Gelap</label>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- =====================================================================
+     HERO (Pembuka)
+===================================================================== -->
+<section class="hero" id="atas">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+
+      <div class="col-lg-7">
+        <span class="eyebrow">Sejarah · Toleransi · Wawasan Kebangsaan</span>
+        <h1>Jejak 6 Agama di Nusantara: Dari Kapal Dagang, Kitab Suci, Hingga <span class="grad-text">Rumah Bersama Bernama Indonesia</span></h1>
+        <p class="lead">
+          Bagaimana negeri kepulauan ini bisa punya 6 agama resmi yang hidup berdampingan dari Sabang sampai Merauke?
+          Kenapa di Bali mayoritas Hindu, di NTT mayoritas Katolik, di Papua dan Tapanuli mayoritas Kristen Protestan,
+          di Bangka Belitung dan Singkawang banyak penganut Khonghucu serta Buddha, sementara mayoritas penduduk Nusantara memeluk Islam?
+        </p>
+        <p class="text-soft mb-0">
+          Artikel ini mengupas tuntas sejarah masuknya 6 agama di Indonesia dengan gaya santai ala thread Kaskus yang seru,
+          rapi ala Kompasiana, dan gampang dipahami ala Blogspot — cocok untuk pemula.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-brand" href="#agama">Mulai Membaca ↓</a>
+          <a class="btn-ghost" href="#disclaimer">Baca Disclaimer</a>
+        </div>
+      </div>
+
+      <!-- Statistik ringkas -->
+      <div class="col-lg-5">
+        <div class="stat-grid">
+          <div class="stat lift"><b>6</b><span>Agama resmi diakui negara</span></div>
+          <div class="stat lift"><b>288,3 Jt</b><span>Total penduduk Indonesia</span></div>
+          <div class="stat lift"><b>87,15%</b><span>Pemeluk Islam (mayoritas)</span></div>
+          <div class="stat lift"><b>5</b><span>Teori kedatangan tiap agama</span></div>
+        </div>
+        <p class="text-soft small mt-2 mb-0">
+          Sumber angka: Data Kependudukan Bersih Semester II 2025 — Ditjen Dukcapil Kemendagri &amp; Databoks Katadata.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     DISCLAIMER
+===================================================================== -->
+<section class="section" id="disclaimer">
+  <div class="container">
+    <div class="card-soft" style="border-left:4px solid var(--gold);">
+      <span class="eyebrow gold">Disclaimer Penting — Baca Dulu Sebelum Lanjut</span>
+      <p class="mb-2">
+        Artikel sejarah ini ditulis murni untuk tujuan <strong>edukasi, literasi sejarah, dan wawasan kebangsaan</strong>.
+        Tulisan ini sama sekali <strong>bukan</strong> ditujukan untuk memicu sentimen Rasisme, SARA (Suku, Agama, Ras, dan Antargolongan),
+        apalagi mendiskriminasi agama tertentu di Indonesia.
+      </p>
+      <p class="mb-0">
+        Sebaliknya, secara logis, kalau kita paham dari mana tetangga atau saudara sebangsa kita berasal, apa isi kitab sucinya,
+        dan bagaimana perjuangan leluhur mereka membawa ajaran damai ke Nusantara, rasa curiga dan prasangka bakal hilang dengan sendirinya.
+        Harapannya sederhana: agar toleransi di Indonesia makin kuat, masyarakat makin damai, tenang, rukun, dan tenteram,
+        karena kita sadar bahwa keberagaman adalah <strong>DNA asli negeri ini sejak ribuan tahun lalu</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     RINGKASAN / DAFTAR ISI
+===================================================================== -->
+<section class="section" id="ringkasan">
+  <div class="container">
+    <span class="eyebrow">Ringkasan Cepat</span>
+    <h2 class="mb-2">Enam Agama, Enam Jalan Menuju Kebaikan</h2>
+    <p class="text-soft mb-4" style="max-width:70ch;">
+      Berdasarkan Data Kependudukan Bersih Semester II Tahun 2025 dari Ditjen Dukcapil Kemendagri dan Databoks Katadata,
+      total penduduk Indonesia mencapai sekitar <strong>288,3 juta jiwa</strong> yang terbagi atas Islam (87,15%),
+      Kristen Protestan (7,37%), Katolik (3,07%), Hindu (1,66%), Buddha (0,69%), Khonghucu (0,03%),
+      serta penghayat kepercayaan. Yuk, kita bedah satu per satu sejarah keenam agama tersebut!
+    </p>
+
+    <!-- Kartu daftar isi menuju tiap agama -->
+    <div class="toc-grid">
+      <a class="toc-card lift" data-accent="islam" href="#islam">
+        <span class="toc-icon">☪</span><b>1. Agama Islam</b><small>251,26 juta jiwa · 87,15%</small>
+      </a>
+      <a class="toc-card lift" data-accent="protestan" href="#protestan">
+        <span class="toc-icon">✝</span><b>2. Kristen Protestan</b><small>21,24 juta jiwa · 7,37%</small>
+      </a>
+      <a class="toc-card lift" data-accent="katolik" href="#katolik">
+        <span class="toc-icon">✞</span><b>3. Katolik</b><small>8,86 juta jiwa · 3,07%</small>
+      </a>
+      <a class="toc-card lift" data-accent="hindu" href="#hindu">
+        <span class="toc-icon">🕉</span><b>4. Agama Hindu</b><small>4,78 juta jiwa · 1,66%</small>
+      </a>
+      <a class="toc-card lift" data-accent="buddha" href="#buddha">
+        <span class="toc-icon">☸</span><b>5. Agama Buddha</b><small>1,99 juta jiwa · 0,69%</small>
+      </a>
+      <a class="toc-card lift" data-accent="khonghucu" href="#khonghucu">
+        <span class="toc-icon">龙</span><b>6. Agama Khonghucu</b><small>78.339 jiwa · 0,03%</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     BAGIAN UTAMA: 6 AGAMA
+===================================================================== -->
+<section class="section" id="agama">
+  <div class="container">
+
+    <span class="eyebrow">Bagian Utama</span>
+    <h2 class="mb-4">Bedah Lengkap Sejarah Keenam Agama</h2>
+
+    <!-- ============================= 1. ISLAM ============================= -->
+    <article class="religion" id="islam" data-accent="islam">
+      <div class="religion-head">
+        <div class="religion-num">1</div>
+        <div>
+          <h2>Agama Islam</h2>
+          <p class="religion-sub">Apa itu Islam, siapa Tuhannya, dan pembawa pertamanya?</p>
+        </div>
+      </div>
+
+      <p>
+        Islam adalah agama samawi (langit) yang berfokus pada penyerahan diri secara total kepada keesaan Tuhan.
+        Tuhan dalam Islam adalah <strong>Allah SWT</strong> — Tuhan Yang Maha Esa, tidak beranak dan tidak diperanakkan,
+        serta tidak berwujud fisik seperti makhluk. Pembawa ajaran Islam secara sempurna yang terakhir di dunia adalah
+        <strong>Nabi Muhammad SAW</strong> di Makkah dan Madinah pada abad ke-7 Masehi (sekitar tahun 610 M),
+        yang melanjutkan ajaran tauhid para nabi terdahulu sejak Nabi Adam AS.
+      </p>
+
+      <h3 class="sub-head">Kitab Suci Al-Qur'an: Bedah Isi &amp; 7 Ciri Fisiknya</h3>
+      <p>
+        Kitab suci umat Islam adalah <strong>Al-Qur'an</strong>, yang diyakini sebagai firman Allah SWT yang diturunkan
+        kepada Nabi Muhammad SAW melalui Malaikat Jibril secara berangsur-angsur selama kurang lebih
+        <strong>22 tahun 2 bulan 22 hari</strong> (detikNews).
+      </p>
+
+      <details class="accordion-box" open>
+        <summary>Bedah Isi Lengkap Al-Qur'an</summary>
+        <div class="accordion-body">
+          <p>
+            Al-Qur'an terdiri dari <strong>30 Juz, 114 Surah, dan 6.236 ayat</strong> (dalam hitungan mushaf Utsmani/standar Indonesia,
+            meski secara populer sering disebut 6.666 ayat). Isinya terbagi menjadi dua fase turun:
+          </p>
+          <ul class="list-check mb-3">
+            <li><strong>Surah Makkiyah</strong> (turun sebelum hijrah): fokus pada ketauhidan, akhlak, hari kiamat, dan kisah nabi.</li>
+            <li><strong>Surah Madaniyah</strong> (turun setelah hijrah): fokus pada hukum syariat, tata negara, ekonomi, pernikahan, waris, serta aturan hidup bermasyarakat.</li>
+          </ul>
+          <p class="mb-2">Secara garis besar, isi Al-Qur'an mencakup <strong>6 pilar utama</strong>:</p>
+          <ol class="list-num">
+            <li>Akidah (keimanan)</li>
+            <li>Ibadah (salat, zakat, puasa, haji)</li>
+            <li>Muamalah (hubungan sosial &amp; ekonomi)</li>
+            <li>Akhlak (etika)</li>
+            <li>Hukum/syariat</li>
+            <li>Kisah sejarah umat terdahulu sebagai pelajaran</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Ciri-Ciri Bentuk Fisik Al-Qur'an</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Menggunakan huruf Arab Hijaiyah dengan harakat (tanda baca) lengkap dan kaidah penulisan Rasm Utsmani.</li>
+            <li>Dibaca dan dibuka dari arah kanan ke kiri (kebalikan dari buku Latin).</li>
+            <li>Di bagian pinggir halaman terdapat ornamen bingkai kaligrafi (iluminasi) khas yang membatasi area teks ayat.</li>
+            <li>Memiliki penanda nomor ayat berbentuk bulatan hias di akhir setiap kalimat wahyu, serta penanda batas Juz, Hizb, dan Ruku' di tepi halaman.</li>
+            <li>Terdapat tanda baca tajwid (sering kali diberi kode warna pada cetakan modern) dan tanda waqaf (berhenti/lanjut).</li>
+            <li>Tersedia dalam dua format utama: Mushaf murni (hanya teks Arab) dan Al-Qur'an Terjemahan (teks Arab berdampingan dengan terjemahan bahasa Indonesia atau tafsir ringkas).</li>
+            <li>Sampulnya umumnya berbahan hardcover tebal berhias ornamen geometris atau kaligrafi emas/perak, dan diperlakukan dengan sangat hormat (ditempatkan di tempat tinggi/bersih).</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Sejarah Masuk ke Indonesia &amp; 5 Teori Kedatangannya</h3>
+      <p>
+        Islam mulai menampakkan jejaknya di Nusantara sejak abad ke-7 hingga ke-8 Masehi (sekitar tahun 674 M sudah ada
+        perkampungan Arab-Muslim di pesisir barat Sumatera/Barus), lalu berkembang pesat membentuk kerajaan Islam pertama
+        pada abad ke-13 Masehi lewat <strong>Kesultanan Samudera Pasai (1267 M)</strong> di Aceh.
+        Menurut kajian para sejarawan (Ruangguru; detikcom), ada 5 teori utama kedatangan Islam ke Indonesia.
+      </p>
+      <ol class="list-num">
+        <li><strong>Teori Makkah/Arab (Abad ke-7 M):</strong> Dipopulerkan oleh Buya HAMKA dan T.W. Arnold. Menyatakan Islam dibawa langsung oleh pedagang Arab sejak abad pertama Hijriah, dibuktikan dengan penggunaan mazhab Syafi'i yang sama dengan Arab/Mesir dan gelar Al-Malik pada raja Pasai.</li>
+        <li><strong>Teori Gujarat/India (Abad ke-13 M):</strong> Dikemukakan oleh J. Pijnappel dan Snouck Hurgronje. Menyatakan Islam masuk melalui pedagang Muslim dari Gujarat, India, yang dibuktikan dengan corak batu nisan Sultan Malik Al-Saleh yang mirip batu nisan di Gujarat.</li>
+        <li><strong>Teori Persia (Abad ke-13 M):</strong> Digagas Hoesein Djajadiningrat. Menyoroti kesamaan budaya Islam Nusantara dengan Persia (Iran), seperti tradisi peringatan 10 Muharram (Tabuik di Minangkabau dan Bubur Sura di Jawa) serta serapan kosakata dan ejaan Arab-Persia.</li>
+        <li><strong>Teori Tiongkok (Abad ke-9 hingga ke-15 M):</strong> Didukung oleh Slamet Muljana dan Kong Yuanzhi. Menunjukkan peran pedagang dan pelaut Muslim Tiongkok (termasuk era Laksamana Cheng Ho) serta jejak keturunan Tionghoa pada beberapa tokoh Wali Songo di Jawa.</li>
+        <li><strong>Teori Maritim / Jaringan Nusantara:</strong> Teori modern yang menekankan bahwa orang Nusantara sendiri (pelaut Melayu dan Jawa) sangat aktif berlayar ke pusat-pusat Islam di Timur Tengah dan India lalu membawa pulang ajaran Islam ke tanah air.</li>
+      </ol>
+
+      <h3 class="sub-head">7 Tujuan &amp; Misi, 7 Alasan Logis, dan 7 Strategi Penyebaran</h3>
+
+      <details class="accordion-box" open>
+        <summary>7 Tujuan dan Misi Detail</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Menyebarkan ajaran tauhid (mengesakan Allah SWT) di tengah masyarakat yang sebelumnya menganut animisme, dinamisme, atau politeisme.</li>
+            <li>Menghapus sistem kasta yang kaku dengan memperkenalkan konsep kesetaraan derajat manusia di hadapan Tuhan.</li>
+            <li>Membangun tata kehidupan sosial, ekonomi, dan hukum yang adil berdasarkan prinsip syariat.</li>
+            <li>Membentuk pusat-pusat pendidikan (pesantren/dayah) untuk memberantas buta huruf dan meningkatkan ilmu pengetahuan.</li>
+            <li>Menjalin ukhuwah (persaudaraan) dagang dan politik antarbandar maritim di Nusantara.</li>
+            <li>Mengajarkan akhlak mulia, gotong royong, dan kepedulian sosial melalui kewajiban zakat, infak, dan sedekah.</li>
+            <li>Mengintegrasikan nilai-nilai Islam ke dalam adat istiadat lokal tanpa menghancurkan identitas budaya setempat.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Alasan Logis Mengapa Mereka Datang &amp; Menyebarkan Islam</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Letak Strategis Selat Malaka:</strong> Indonesia berada di jalur utama perdagangan dunia antara India, Tiongkok, dan Timur Tengah.</li>
+            <li><strong>Monopoli Angin Muson:</strong> Pelaut zaman dulu harus menunggu berbulan-bulan di pelabuhan Nusantara sampai arah angin berubah untuk pulang, sehingga terjadi interaksi intens dengan warga lokal.</li>
+            <li><strong>Kejayaan Rempah-Rempah:</strong> Cengkeh, pala, dan lada dari Nusantara sangat laku keras di pasar Timur Tengah dan Eropa.</li>
+            <li><strong>Kewajiban Dakwah:</strong> Dalam Islam, setiap Muslim memiliki kewajiban moral menyampaikan kebenaran (dakwah), bukan hanya tugas pendeta atau ulama khusus.</li>
+            <li><strong>Kemunduran Kerajaan Hindu-Buddha:</strong> Melemahnya Sriwijaya dan Majapahit membuat para adipati pesisir mencari kekuatan politik dan aliansi dagang baru.</li>
+            <li><strong>Sifat Islam yang Egaliter:</strong> Masyarakat kelas bawah tertarik karena Islam tidak mengenal pembagian kasta.</li>
+            <li><strong>Syarat Masuk yang Mudah:</strong> Seseorang cukup mengucapkan dua kalimat syahadat dengan tulus tanpa upacara mahal.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Cara dan Strategi Penyebaran di Indonesia</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Perdagangan:</strong> Berinteraksi jujur dengan pembeli dan penguasa lokal di pelabuhan.</li>
+            <li><strong>Perkawinan:</strong> Pedagang Muslim menikahi putri bangsawan atau warga lokal (anak-anaknya otomatis tumbuh sebagai Muslim).</li>
+            <li><strong>Pendidikan:</strong> Mendirikan pesantren, surau, dan dayah yang menampung santri dari berbagai daerah.</li>
+            <li><strong>Tasawuf (Pendekatan Spiritual):</strong> Para sufi menyesuaikan ajaran batiniah dengan tradisi mistik Nusantara yang sudah akrab di masyarakat.</li>
+            <li><strong>Kesenian &amp; Budaya:</strong> Wali Songo memanfaatkan wayang kulit, gamelan, tembang (seperti Lir-Ilir), dan arsitektur masjid beratap tumpang.</li>
+            <li><strong>Politik &amp; Kekuasaan:</strong> Mengislamkan raja terlebih dahulu; ketika raja masuk Islam, rakyatnya cenderung mengikuti (seperti di Demak, Mataram, Gowa-Tallo, dan Ternate).</li>
+            <li><strong>Jalur Perkumpulan &amp; Sosial:</strong> Membangun kampung-kampung Muslim (Pekojan) yang menjadi pusat pelayanan masyarakat.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Daerah Konsentrasi Mayoritas &amp; Perkembangan Kini</h3>
+      <p>
+        Menurut data Dukcapil Kemendagri 2025, umat Islam berjumlah <strong>251,26 juta jiwa (87,15%)</strong>.
+        Konsentrasi penduduk Muslim terbesar berada di Pulau Jawa (Jawa Barat 50,8 juta jiwa, Jawa Timur 41,1 juta,
+        Jawa Tengah 37,6 juta), Sumatera (Sumatera Utara 10,6 juta, Sumatera Selatan 8,9 juta, Lampung 8,9 juta,
+        Aceh 5,6 juta dengan status otonomi syariat), Sulawesi Selatan (8,7 juta), NTB (5,6 juta),
+        serta sebagian besar Kalimantan dan Maluku Utara.
+      </p>
+      <div class="note">
+        Hingga kini, Islam di Indonesia berkembang menjadi wajah Islam terbesar di dunia yang dikenal moderat,
+        dengan organisasi masyarakat raksasa seperti <strong>Nahdlatul Ulama (NU)</strong> dan <strong>Muhammadiyah</strong>
+        yang mengelola puluhan ribu sekolah, pesantren, universitas, hingga rumah sakit.
+      </div>
+    </article>
+
+    <!-- ========================= 2. KRISTEN PROTESTAN ========================= -->
+    <article class="religion" id="protestan" data-accent="protestan">
+      <div class="religion-head">
+        <div class="religion-num">2</div>
+        <div>
+          <h2>Agama Kristen Protestan</h2>
+          <p class="religion-sub">Apa itu Kristen Protestan, siapa Tuhannya, dan pembawa pertamanya?</p>
+        </div>
+      </div>
+
+      <p>
+        Kristen Protestan adalah cabang kekristenan yang lahir dari gerakan Reformasi Gereja di Eropa pada abad ke-16
+        (tahun 1517), yang menekankan keselamatan melalui iman semata (<em>sola fide</em>) dan Alkitab sebagai otoritas
+        tertinggi (<em>sola scriptura</em>). Tuhannya adalah Tuhan Yang Maha Esa dalam konsep <strong>Tritunggal (Trinitas)</strong>:
+        Allah Bapa, Allah Putra (Yesus Kristus), dan Allah Roh Kudus. Pembawa ajaran kekristenan pertama kali di dunia adalah
+        <strong>Yesus Kristus</strong> pada abad ke-1 Masehi di wilayah Yudea/Palestina, sedangkan tokoh pencetus gerakan
+        Protestan di dunia adalah <strong>Martin Luther</strong> (Jerman) dan <strong>Yohanes Calvin</strong> (Prancis/Swiss).
+      </p>
+
+      <h3 class="sub-head">Kitab Suci Alkitab Protestan: Bedah Isi &amp; 7 Ciri Fisiknya</h3>
+      <p>Kitab sucinya disebut <strong>Alkitab</strong> (terjemahan resmi Lembaga Alkitab Indonesia / LAI).</p>
+
+      <details class="accordion-box" open>
+        <summary>Bedah Isi Lengkap Alkitab Protestan (66 Kitab)</summary>
+        <div class="accordion-body">
+          <p>Alkitab Protestan memuat total <strong>66 Kitab</strong>, terbagi menjadi dua bagian besar (Gramedia Literasi; Perbandingan Alkitab):</p>
+          <p class="mb-2"><strong>Perjanjian Lama (39 Kitab):</strong> Ditulis sebelum kelahiran Yesus (berbahasa asli Ibrani &amp; Aram), terdiri dari:</p>
+          <ul class="list-check mb-3">
+            <li>5 Kitab Taurat/Musa (Kejadian s.d. Ulangan)</li>
+            <li>12 Kitab Sejarah Israel</li>
+            <li>5 Kitab Puisi/Hikmat (Ayub, Mazmur, Amsal, Pengkhotbah, Kidung Agung)</li>
+            <li>5 Kitab Nabi-Nabi Besar</li>
+            <li>12 Kitab Nabi-Nabi Kecil</li>
+          </ul>
+          <p class="mb-2"><strong>Perjanjian Baru (27 Kitab):</strong> Ditulis setelah Yesus (berbahasa asli Yunani), terdiri dari:</p>
+          <ul class="list-check">
+            <li>4 Kitab Injil (Matius, Markus, Lukas, Yohanes) yang mengisahkan kehidupan dan ajaran Yesus</li>
+            <li>1 Kitab Sejarah Gereja Awal (Kisah Para Rasul)</li>
+            <li>21 Surat-Surat Rasuli (13 surat Paulus dan 8 surat umum)</li>
+            <li>1 Kitab Nubuat Akhir Zaman (Wahyu)</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Ciri-Ciri Bentuk Fisik Alkitab Protestan</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Terdiri dari 66 kitab saja (tanpa tambahan 7 kitab Deuterokanonika).</li>
+            <li>Menggunakan kertas sangat tipis (sering disebut bible paper atau kertas HVS tipis 30–40 gsm) agar 66 kitab bisa muat dalam satu jilid yang ringan.</li>
+            <li>Teks dicetak dalam format dua kolom per halaman dengan huruf berukuran kecil hingga sedang agar hemat ruang.</li>
+            <li>Setiap kalimat diberi nomor pasal (angka besar) dan nomor ayat (angka kecil) untuk memudahkan pencarian cepat saat khotbah.</li>
+            <li>Umumnya dilengkapi indeks tepi (thumb index) berwarna atau potongan setengah lingkaran di pinggir kertas untuk membuka kitab tertentu dengan cepat.</li>
+            <li>Bagian belakang sering disertai daftar istilah, peta zaman Alkitab, serta konkordansi atau catatan kaki referensi silang.</li>
+            <li>Sampulnya bervariasi, mulai dari kulit sintetis ber-ritsleting berwarna hitam/cokelat/biru hingga sampul plastik fleksibel, biasanya bertuliskan "ALKITAB" tanpa kata "Deuterokanonika".</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Sejarah Masuk ke Indonesia &amp; 5 Teori Kedatangannya</h3>
+      <p>
+        Kristen Protestan mulai masuk ke Indonesia pada awal abad ke-17 (sekitar tahun 1605) ketika armada dagang Belanda (VOC)
+        merebut benteng Portugis di Ambon dan mulai menggantikan pengaruh Katolik, serta mendirikan jemaat Protestan pertama
+        di Ambon dan Batavia (Jakarta, 1619).
+      </p>
+      <ol class="list-num">
+        <li><strong>Teori Jalur Kolonial &amp; VOC (Abad ke-17):</strong> Kedatangan pegawai, tentara, dan pendeta VOC beraliran Calvinis yang mengambil alih bekas wilayah Portugis di Maluku, Minahasa, dan Timor.</li>
+        <li><strong>Teori Misi Zending Independen Eropa (Abad ke-19):</strong> Setelah VOC bubar, lembaga penginjilan non-pemerintah seperti NZG (Belanda) dan RMG (Jerman, termasuk tokoh legendaris Ludwig Ingwer Nommensen di Tanah Batak tahun 1861) masuk ke pedalaman.</li>
+        <li><strong>Teori Perdagangan Rempah Maritim:</strong> Interaksi pelabuhan di Maluku dan Sulawesi Utara yang membuka akses bagi penginjil sekaligus pedagang Eropa.</li>
+        <li><strong>Teori Penginjil Lokal / Pribumi (Abad ke-19):</strong> Peran tokoh-tokoh Jawa dan Nusantara seperti Kiai Sadrach dan Kiai Tunggul Wulung yang menyebarkan ajaran Kristen dengan pendekatan budaya lokal tanpa bergantung pada misionaris Barat.</li>
+        <li><strong>Teori Diaspora &amp; Gereja Global (Abad ke-20):</strong> Masuknya aliran Pentakosta, Baptis, dan Metodis dari Amerika Serikat serta penginjil Tionghoa-Kristen yang menyebar ke kota-kota besar Indonesia.</li>
+      </ol>
+
+      <h3 class="sub-head">7 Tujuan &amp; Misi, 7 Alasan Logis, dan 7 Strategi Penyebaran</h3>
+
+      <details class="accordion-box" open>
+        <summary>7 Tujuan dan Misi Detail</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Menjalankan Amanat Agung Yesus Kristus untuk memberitakan Injil keselamatan ke seluruh bangsa.</li>
+            <li>Menerjemahkan Alkitab ke dalam bahasa daerah (Melayu, Batak, Jawa, Toraja, Papua) agar jemaat bisa membacanya sendiri.</li>
+            <li>Memberantas buta huruf dan meningkatkan taraf pendidikan melalui sekolah-sekolah zending.</li>
+            <li>Memberikan pelayanan kesehatan modern melalui pendirian balai pengobatan dan rumah sakit.</li>
+            <li>Membentuk gereja-gereja suku yang mandiri, berdikari secara finansial, dan dipimpin oleh pendeta lokal.</li>
+            <li>Mengubah praktik adat yang dianggap bertentangan dengan nilai kemanusiaan (seperti perang antarsuku atau perbudakan zaman dulu).</li>
+            <li>Membangun komunitas jemaat yang saling menolong dalam kasih dan pelayanan sosial.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Alasan Logis Mengapa Mereka Datang &amp; Menyebarkan Agama</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Kebijakan VOC:</strong> Sebagai kongsi dagang Protestan, VOC melarang misi Katolik dan menggantinya dengan pendeta Protestan demi loyalitas wilayah.</li>
+            <li><strong>Semangat Pietisme Eropa Abad ke-19:</strong> Munculnya kebangkitan rohani di Eropa yang mendorong orang-orang muda rela merantau ke daerah terpencil demi misi kemanusiaan dan penginjilan.</li>
+            <li><strong>Wilayah Pedalaman Belum Tersentuh:</strong> Daerah seperti Tanah Batak, Toraja, dan pedalaman Papua saat itu masih menganut kepercayaan tradisional, sehingga menjadi sasaran utama misi zending.</li>
+            <li><strong>Persaingan Pengaruh Eropa:</strong> Persaingan antara Belanda, Inggris, dan Jerman memicu pengiriman lembaga misi dari masing-masing negara.</li>
+            <li><strong>Kebutuhan Tenaga Terdidik:</strong> Pemerintah kolonial membutuhkan pegawai pribumi yang bisa baca-tulis, sehingga misi sekolah Kristen mendapat izin operasi.</li>
+            <li><strong>Daya Tarik Ilmu Pengobatan:</strong> Obat-obatan modern yang dibawa misionaris berhasil menyembuhkan wabah penyakit lokal, membuat masyarakat percaya pada pembawanya.</li>
+            <li><strong>Kesetaraan Sosial:</strong> Ajaran kasih tanpa memandang status menarik simpati masyarakat yang terpinggirkan.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Cara dan Strategi Penyebaran di Indonesia</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Mendirikan Sekolah:</strong> Sekolah rakyat, sekolah guru, hingga sekolah menengah yang terbuka bagi warga lokal.</li>
+            <li><strong>Pelayanan Kesehatan:</strong> Membangun rumah sakit dan klinik gratis (cikal bakal RS PGI Cikini, RS Bethesda Yogyakarta, RS Nommensen).</li>
+            <li><strong>Penerjemahan Bahasa Daerah:</strong> Mencetak Alkitab dan buku nyanyian rohani dalam bahasa Batak, Jawa, Sunda, Minahasa, hingga bahasa-bahasa di Papua.</li>
+            <li><strong>Pendekatan Budaya Lokal (Kontekstualisasi):</strong> Menggunakan seni tradisional seperti gamelan (Gereja Jawa) atau alat musik daerah dalam ibadah.</li>
+            <li><strong>Dialog dengan Tokoh Adat/Raja:</strong> Membangun persahabatan dengan kepala suku/raja lokal terlebih dahulu agar misi terlindungi.</li>
+            <li><strong>Pembentukan Jemaat Mandiri:</strong> Melatih guru-guru Injil dari putra daerah agar penyebaran berlangsung dari dalam masyarakat sendiri.</li>
+            <li><strong>Pembangunan Infrastruktur Desa:</strong> Membuka jalan, irigasi pertanian, dan panti asuhan bagi anak yatim piatu.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Daerah Konsentrasi Mayoritas &amp; Perkembangan Kini</h3>
+      <p>
+        Berdasarkan data Dukcapil Kemendagri 2025, umat Kristen Protestan berjumlah <strong>21,24 juta jiwa (7,37%)</strong>.
+        Mereka menjadi mayoritas di Tanah Papua (Papua Pegunungan, Papua Tengah, Papua, Papua Barat, Papua Barat Daya)
+        dan Sulawesi Utara (1,66 juta jiwa), serta memiliki konsentrasi populasi sangat besar di Sumatera Utara
+        (4,13 juta jiwa—terbesar secara angka provinsi, terutama di Tapanuli dan Nias), NTT (2,08 juta jiwa), Maluku,
+        dan kota-kota besar seperti DKI Jakarta serta Jawa Barat.
+      </p>
+      <div class="note">
+        Saat ini, gereja-gereja Protestan di Indonesia tergabung dalam wadah seperti <strong>Persekutuan Gereja-gereja di Indonesia (PGI)</strong>
+        dan aktif mengelola ribuan lembaga pendidikan serta pelayanan sosial.
+      </div>
+    </article>
+
+    <!-- ============================ 3. KATOLIK ============================ -->
+    <article class="religion" id="katolik" data-accent="katolik">
+      <div class="religion-head">
+        <div class="religion-num">3</div>
+        <div>
+          <h2>Agama Katolik</h2>
+          <p class="religion-sub">Apa itu Katolik, siapa Tuhannya, dan pembawa pertamanya?</p>
+        </div>
+      </div>
+
+      <p>
+        Katolik (berasal dari kata Yunani <em>katholikos</em> yang artinya "universal/menyeluruh") adalah cabang kekristenan
+        tertua yang berpusat pada kepemimpinan Paus di Vatikan, Roma, serta menekankan Alkitab, Tradisi Suci, dan 7 Sakramen.
+        Tuhannya adalah Tuhan Yang Maha Esa dalam <strong>Tritunggal Mahakudus</strong> (Allah Bapa, Allah Putra Yesus Kristus,
+        dan Allah Roh Kudus). Pembawa ajaran pertamanya di dunia adalah <strong>Yesus Kristus</strong>, yang kemudian diteruskan
+        oleh para rasul-Nya—terutama <strong>Santo Petrus</strong> sebagai pemimpin para rasul (Paus pertama) pada abad ke-1 Masehi.
+      </p>
+
+      <h3 class="sub-head">Kitab Suci Alkitab Katolik: Bedah Isi &amp; 7 Ciri Fisiknya</h3>
+      <p>Kitab sucinya juga disebut <strong>Alkitab</strong>, namun memiliki tambahan kitab khusus yang disebut <strong>Deuterokanonika</strong>.</p>
+
+      <details class="accordion-box" open>
+        <summary>Bedah Isi Lengkap Alkitab Katolik (73 Kitab)</summary>
+        <div class="accordion-body">
+          <p>Alkitab Katolik memuat <strong>73 Kitab</strong>, terdiri atas (Gramedia Literasi; Gapura Wahyu):</p>
+          <p class="mb-2"><strong>Perjanjian Lama (46 Kitab):</strong> Terdiri dari 39 kitab yang sama dengan Protestan (Protokanonika) ditambah 7 kitab Deuterokanonika:</p>
+          <ul class="list-check mb-3">
+            <li>Tobit</li>
+            <li>Yudit</li>
+            <li>Kebijaksanaan Salomo</li>
+            <li>Yesus bin Sirakh</li>
+            <li>Barukh</li>
+            <li>1 Makabe</li>
+            <li>2 Makabe</li>
+          </ul>
+          <p class="mb-2">Plus beberapa tambahan pada Kitab Ester dan Daniel. Kitab Deuterokanonika berisi kisah keteladanan iman, hikmat hidup sehari-hari, dan sejarah perjuangan bangsa Yahudi menjelang era Perjanjian Baru.</p>
+          <p class="mb-0"><strong>Perjanjian Baru (27 Kitab):</strong> Isinya sama persis dengan Alkitab Protestan (4 Injil, Kisah Para Rasul, 21 Surat Rasuli, dan Kitab Wahyu).</p>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Ciri-Ciri Bentuk Fisik Alkitab Katolik</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Pada sampul depan atau punggung buku hampir selalu tertulis "Alkitab Deuterokanonika" sebagai penanda resmi adanya 73 kitab.</li>
+            <li>Terbitan resmi di Indonesia umumnya memuat Imprimatur dan Nihil Obstat (lembar pengesahan resmi dari Uskup/Konferensi Waligereja Indonesia bersama LAI) di halaman depan.</li>
+            <li>Ketebalannya sedikit lebih tebal dibanding Alkitab Protestan berukuran sama karena memuat 7 kitab tambahan.</li>
+            <li>Dicetak dengan kertas tipis (bible paper) dalam format dua kolom dengan nomor pasal dan ayat yang jelas.</li>
+            <li>Bagian Perjanjian Lama menempatkan kitab-kitab Deuterokanonika terselip di antara kitab sejarah dan nabi sesuai urutan kanon Katolik (bukan ditaruh di paling belakang).</li>
+            <li>Sering dilengkapi pengantar singkat sebelum tiap kitab dan catatan kaki tafsir resmi Gereja Katolik.</li>
+            <li>Sampulnya sering menggunakan desain klasik yang tenang (hardcover, semi-kulit, atau ber-ritsleting) dengan simbol Salib atau lambang Alfa-Omega.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Sejarah Masuk ke Indonesia &amp; 5 Teori Kedatangannya</h3>
+      <p>
+        Agama Katolik lebih dulu masuk ke Indonesia dibanding Protestan, yakni pada awal abad ke-16 (tahun 1511 di Malaka/Aceh,
+        dan secara intensif mulai tahun 1534 di Halmahera/Maluku Utara) melalui kedatangan bangsa Portugis. Tokoh paling ikoniknya
+        adalah misionaris Yesuit asal Spanyol, <strong>Santo Fransiskus Xaverius</strong>, yang tiba di Ambon dan Ternate
+        pada tahun 1546–1547 (Scribd Sejarah Kristen).
+      </p>
+      <ol class="list-num">
+        <li><strong>Teori Jalur Portugis &amp; Hak Padroado (Abad ke-16):</strong> Paus memberikan hak perlindungan misi kepada Kerajaan Portugis, sehingga setiap armada dagang Portugis ke Maluku selalu membawa imam Katolik.</li>
+        <li><strong>Teori Jalur Spanyol via Filipina (Abad ke-16):</strong> Misi Katolik juga masuk dari utara (Manila/Mindanao) menuju Kepulauan Sangihe-Talaud dan Sulawesi Utara (Manado).</li>
+        <li><strong>Teori Misi Serikat Yesus / Fransiskus Xaverius:</strong> Kedatangan khusus para misionaris terlatih ordo Yesuit untuk membaptis, mendirikan sekolah katekis, dan membimbing umat awal di Maluku serta Nusa Tenggara Timur (Flores/Larantuka oleh ordo Dominikan).</li>
+        <li><strong>Teori Kebangkitan Era Hindia Belanda Pasca-1808:</strong> Setelah sempat dilarang selama era VOC (abad ke-17–18), kebebasan beragama dibuka kembali saat Belanda dikuasai Louis Napoleon (1808), sehingga pastor-pastor kembali bertugas di Batavia, Semarang, dan Surabaya.</li>
+        <li><strong>Teori Misi Ordo Eropa Modern (Abad ke-19 &amp; ke-20):</strong> Kedatangan para imam dan suster dari ordo SVD (di NTT), MSC (di Papua/Maluku), SJ (di Jawa), dan OFM yang membangun sekolah serta rumah sakit unggulan.</li>
+      </ol>
+
+      <h3 class="sub-head">7 Tujuan &amp; Misi, 7 Alasan Logis, dan 7 Strategi Penyebaran</h3>
+
+      <details class="accordion-box" open>
+        <summary>7 Tujuan dan Misi Detail</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Mewartakan kabar gembira keselamatan Yesus Kristus kepada seluruh umat manusia secara universal.</li>
+            <li>Membentuk persekutuan umat beriman (paroki dan keuskupan) yang terhubung dalam satu Gereja Katolik sedunia.</li>
+            <li>Menyelenggarakan 7 Sakramen (Pembaptisan, Ekaristi, Penguatan, Rekonsiliasi, Pengurapan Orang Sakit, Imamat, Perkawinan) sebagai sarana rahmat Tuhan.</li>
+            <li>Mencerdaskan kehidupan masyarakat lewat sistem pendidikan berkualitas tinggi dari tingkat dasar hingga perguruan tinggi.</li>
+            <li>Mengangkat martabat kaum miskin, sakit, dan terpinggirkan melalui karya karitatif (amal kasih).</li>
+            <li>Menyiapkan tenaga imam dan biarawan/biarawati asli putra-putri Indonesia (pribumisasi hierarki gereja).</li>
+            <li>Membangun dialog lintas iman dan kebudayaan demi perdamaian sosial.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Alasan Logis Mengapa Mereka Datang &amp; Menyebarkan Agama</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Semangat 3G Era Penjelajahan Samudera:</strong> Bangsa Portugis dan Spanyol berlayar dengan misi Gold (rempah), Glory (kejayaan), dan Gospel (penyebaran Injil).</li>
+            <li><strong>Hubungan Aliansi dengan Raja Lokal:</strong> Penguasa lokal di Maluku dan Larantuka sering meminta bantuan militer Portugis, dan sebagai bagian dari persekutuan, warga/keluarga bangsawan menerima pembaptisan.</li>
+            <li><strong>Keunggulan Posisi Geografis NTT &amp; Maluku:</strong> Wilayah timur Indonesia menjadi titik singgah utama jalur pelayaran Portugis sebelum atau sesudah dari Maluku dan Timor.</li>
+            <li><strong>Kepemimpinan Paus &amp; Ordo Religius:</strong> Gereja Katolik memiliki jaringan ordo internasional yang terorganisir rapi dan siap dikirim ke daerah misi baru.</li>
+            <li><strong>Pembukaan Kebebasan Beragama 1808:</strong> Pencabutan larangan Katolik oleh pemerintah Hindia Belanda membuka keran misionaris besar-besaran ke Jawa, Kalimantan, dan Papua.</li>
+            <li><strong>Kebutuhan Pendidikan Berkualitas:</strong> Masyarakat pribumi dan Tionghoa tertarik menyekolahkan anaknya ke sekolah Katolik karena disiplin dan mutunya tinggi.</li>
+            <li><strong>Kehadiran Sosok Misionaris Lokal Berpengaruh:</strong> Tokoh seperti Romo Van Lith di Muntilan (Jawa Tengah) berhasil melahirkan tokoh-tokoh Katolik pribumi dan pahlawan nasional seperti Mgr. Soegijapranata dan Yos Sudarso.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Cara dan Strategi Penyebaran di Indonesia</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Pendidikan Unggulan:</strong> Mendirikan sekolah-sekolah terkenal (seperti jaringan Kanisius, Pangudi Luhur, Santa Ursula, Santo Aloysius, dan Universitas Sanata Dharma/Atma Jaya).</li>
+            <li><strong>Layanan Rumah Sakit &amp; Panti:</strong> Membangun RS Sint Carolus, RS Panti Rapih, hingga leprosarium (penanganan kusta).</li>
+            <li><strong>Inkulturasi Budaya:</strong> Menggabungkan tradisi lokal dengan liturgi Katolik, misalnya misa berbahasa Jawa dengan iringan gamelan, atau tradisi Semana Santa di Larantuka (NTT).</li>
+            <li><strong>Katekese &amp; Pembinaan Berjenjang:</strong> Calon pemeluk Katolik tidak langsung dibaptis, melainkan dibimbing berbulan-bulan tentang ajaran iman dan moral.</li>
+            <li><strong>Pemberdayaan Ekonomi &amp; Pertanian:</strong> Pastor di pedalaman NTT, Kalimantan, dan Papua mengajarkan teknik bertani, beternak, dan koperasi kredit (Credit Union).</li>
+            <li><strong>Pembentukan Seminari Lokal:</strong> Mendidik anak-anak asli Indonesia menjadi pastor dan uskup agar Gereja Katolik benar-benar berwajah Indonesia.</li>
+            <li><strong>Penerbitan Media &amp; Buku:</strong> Mendirikan percetakan dan media massa (seperti cikal bakal Kompas oleh P.K. Ojong dan Jakob Oetama).</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Daerah Konsentrasi Mayoritas &amp; Perkembangan Kini</h3>
+      <p>
+        Berdasarkan data Dukcapil Kemendagri 2025, umat Katolik berjumlah <strong>8,86 juta jiwa (3,07%)</strong>.
+        Wilayah dengan mayoritas penduduk Katolik adalah Nusa Tenggara Timur (NTT) dengan lebih dari 3,14 juta jiwa
+        (terutama Pulau Flores, Timor, dan Sumba) serta Papua Selatan (297 ribu jiwa). Konsentrasi besar lainnya berada
+        di Kalimantan Barat (1,26 juta jiwa), Sumatera Utara (670 ribu jiwa), DKI Jakarta (425 ribu jiwa),
+        dan Jawa Tengah/DIY (504 ribu jiwa gabungan).
+      </p>
+      <div class="note">
+        Kini Gereja Katolik Indonesia dipimpin sepenuhnya oleh para uskup dan imam pribumi di bawah naungan
+        <strong>Konferensi Waligereja Indonesia (KWI)</strong>, dengan kontribusi besar di bidang pendidikan, kesehatan, dan kemanusiaan.
+      </div>
+    </article>
+
+    <!-- ============================= 4. HINDU ============================= -->
+    <article class="religion" id="hindu" data-accent="hindu">
+      <div class="religion-head">
+        <div class="religion-num">4</div>
+        <div>
+          <h2>Agama Hindu</h2>
+          <p class="religion-sub">Apa itu Hindu, siapa Tuhannya, dan pembawa pertamanya?</p>
+        </div>
+      </div>
+
+      <p>
+        Hindu (<em>Sanatana Dharma</em>, artinya kebenaran abadi) adalah salah satu agama tertua di dunia yang berasal dari
+        lembah Sungai Sindhu (India). Di Indonesia, sesuai sila pertama Pancasila, Tuhan Yang Maha Esa dalam agama Hindu disebut
+        <strong>Sang Hyang Widhi Wasa</strong> (atau Brahman). Dalam ajarannya, Tuhan itu satu, namun memiliki banyak
+        manifestasi/fungsi—yang paling utama adalah <strong>Trimurti</strong>: Dewa Brahma (Pencipta), Dewa Wisnu (Pemelihara),
+        dan Dewa Siwa (Pelebur/Pembaru). Uniknya, agama Hindu tidak memiliki satu tokoh pendiri tunggal; ajarannya diterima
+        melalui wahyu suci oleh para <strong>Maharesi</strong> (seperti Sapta Resi) sejak ribuan tahun Sebelum Masehi.
+      </p>
+
+      <h3 class="sub-head">Kitab Suci Weda: Bedah Isi &amp; 7 Ciri Fisiknya</h3>
+      <p>
+        Kitab suci utama agama Hindu adalah <strong>Weda</strong> (berasal dari kata <em>Vid</em> yang berarti pengetahuan suci),
+        yang ditulis dalam bahasa Sanskerta.
+      </p>
+
+      <details class="accordion-box" open>
+        <summary>Bedah Isi Lengkap Kitab Weda</summary>
+        <div class="accordion-body">
+          <p>Kitab suci Hindu terbagi menjadi dua kelompok besar (Gramedia Literasi):</p>
+          <p class="mb-2"><strong>Weda Sruti (Wahyu Langsung dari Tuhan):</strong> Intinya adalah Catur Weda yang terdiri dari 4 kitab:</p>
+          <ul class="list-check mb-2">
+            <li><strong>Rigweda:</strong> kumpulan pujaan dan doa tertua kepada Tuhan.</li>
+            <li><strong>Samaweda:</strong> kumpulan nyanyian dan melodi suci untuk upacara.</li>
+            <li><strong>Yajurweda:</strong> kumpulan doa dan tata cara pelaksanaan ritual kurban suci (Yajna).</li>
+            <li><strong>Atharwaweda:</strong> doa-doa keselamatan, pengobatan, dan kehidupan sehari-hari.</li>
+          </ul>
+          <p class="mb-3">Tiap bagian memiliki lapisan Brahmana, Aranyaka, dan Upanishad (filsafat ketuhanan).</p>
+          <p class="mb-2"><strong>Weda Smrti (Tafsiran/Ingatan Para Resi):</strong> Berisi kitab hukum, tata negara, dan epos, meliputi:</p>
+          <ul class="list-check">
+            <li><strong>Wedangga:</strong> 6 ilmu bantu seperti tata bahasa, astronomi, fonetika.</li>
+            <li><strong>Upaweda:</strong> termasuk epos terkenal Itihasa yaitu Ramayana dan Mahabharata yang memuat Bhagavad Gita, Purana, Ayurweda tentang kesehatan, dan Arthasastra tentang politik/ekonomi.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Ciri-Ciri Bentuk Fisik Kitab Suci Weda</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Secara historis di Nusantara, naskah ajaran Hindu tradisional ditulis di atas lembaran daun lontar kering yang diikat tali di tengahnya (disebut cakepan lontar), selain versi buku cetak modern.</li>
+            <li>Versi cetak modern menggunakan huruf Dewanagari (aksara Sanskerta) atau aksara Bali/Jawa Kuno yang disandingkan dengan huruf Latin dan terjemahan bahasa Indonesia.</li>
+            <li>Terdiri dari banyak jilid buku terpisah (karena Catur Weda, Upanishad, dan Bhagavad Gita sangat tebal jika disatukan dalam satu buku).</li>
+            <li>Susunan teksnya berbentuk sloka atau mantra berbait (puisi berirama) dengan penomoran Mandala, Sukta, dan Mantra (pada Weda) atau Adhyaya dan Sloka (pada Bhagavad Gita).</li>
+            <li>Sering dilengkapi simbol suci "Om" (Omkara) atau Swastika (lambang keberuntungan dan keseimbangan alam) pada sampul maupun pembuka bab.</li>
+            <li>Versi buku saku yang paling sering dibawa umat ke pura adalah Bhagavad Gita dan Sarasamuscaya, yang berukuran praktis dengan sampul bergambar ilustrasi Krishna-Arjuna atau ornamen ukiran Bali.</li>
+            <li>Pada versi buku cetak lengkap, warnanya identik dengan nuansa kuning keemasan, merah marun, atau oranye kunyit yang melambangkan kesucian dan kebijaksanaan.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Sejarah Masuk ke Indonesia &amp; 5 Teori Kedatangannya</h3>
+      <p>
+        Hindu adalah agama resmi tertua yang jejak tertulisnya ditemukan di Indonesia, yaitu sekitar abad ke-4 hingga awal abad
+        ke-5 Masehi (tahun 400-an M), dibuktikan dengan 7 Prasasti Yupa peninggalan Kerajaan Kutai di Kalimantan Timur dan
+        prasasti Kerajaan Tarumanegara di Jawa Barat. Ada 5 teori populer masuknya agama Hindu ke Indonesia (Kompas.com).
+      </p>
+      <ol class="list-num">
+        <li><strong>Teori Brahmana (J.C. Van Leur):</strong> Dibawa oleh para pendeta/Brahmana India yang sengaja diundang oleh raja-raja Nusantara untuk mengesahkan kekuasaan mereka lewat upacara penobatan (Abhiseka), terbukti dari penggunaan bahasa Sanskerta dan aksara Pallawa yang hanya dikuasai kaum Brahmana.</li>
+        <li><strong>Teori Waisya (N.J. Krom):</strong> Dibawa oleh para pedagang India (kasta Waisya) yang menunggu angin musim, menetap di pesisir, lalu menikah dengan warga pribumi.</li>
+        <li><strong>Teori Ksatria (C.C. Berg, Mookerji, J.L. Moens):</strong> Dibawa oleh para bangsawan atau prajurit India yang kalah perang saudara lalu melarikan diri ke Nusantara dan mendirikan kerajaan baru.</li>
+        <li><strong>Teori Sudra (Van Faber):</strong> Dibawa oleh kaum pekerja/buruh atau tawanan perang India yang bermigrasi ke Nusantara untuk mencari kehidupan yang lebih baik.</li>
+        <li><strong>Teori Arus Balik (F.D.K. Bosch):</strong> Orang-orang Nusantara sendiri yang aktif pergi belajar ke India, lalu pulang ke tanah air menjadi pemuka agama dan menyebarkan Hindu sesuai budaya lokal.</li>
+      </ol>
+
+      <h3 class="sub-head">7 Tujuan &amp; Misi, 7 Alasan Logis, dan 7 Strategi Penyebaran</h3>
+
+      <details class="accordion-box" open>
+        <summary>7 Tujuan dan Misi Detail</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Menuntun manusia mencapai harmoni antara Tuhan, sesama manusia, dan alam semesta (Tri Hita Karana).</li>
+            <li>Mewujudkan tujuan hidup manusia yang utuh (Catur Purushartha): kebenaran (Dharma), kesejahteraan (Artha), kebahagiaan (Kama), dan pembebasan jiwa (Moksa).</li>
+            <li>Memperkenalkan sistem tata pemerintahan kerajaan yang teratur dan berwibawa.</li>
+            <li>Mengajarkan hukum sebab-akibat (Karmaphala) dan kelahiran kembali (Reinkarnasi) agar manusia berbuat baik.</li>
+            <li>Membangun tradisi seni, sastra, arsitektur candi, dan kalender pertanian yang maju.</li>
+            <li>Mengangkat status sosial penguasa lokal melalui legitimasi ritual suci kerajaan.</li>
+            <li>Melestarikan ajaran kebenaran abadi (Sanatana Dharma) lintas generasi.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Alasan Logis Mengapa Mereka Datang &amp; Menyebarkan Agama</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Jalur Sutra Maritim:</strong> Perdagangan emas dan rempah antara India, Tiongkok, dan Romawi melewati perairan Indonesia.</li>
+            <li><strong>Kebutuhan Legitimasi Raja Lokal:</strong> Kepala suku di Nusantara ingin naik kelas menjadi raja bergelar Maharaja dengan bantuan ritual Brahmana India.</li>
+            <li><strong>Penghentian Pasokan Emas dari Siberia ke India:</strong> Membuat pedagang India mencari sumber emas baru ke Suwarnadwipa (Sumatera) dan Yawadwipa (Jawa).</li>
+            <li><strong>Gejolak Politik di India:</strong> Peperangan antar-dinasti di India mendorong sebagian penduduk mencari tanah baru yang damai.</li>
+            <li><strong>Kemajuan Teknologi Perkapalan:</strong> Penemuan kapal layar besar membuat pelayaran lintas Samudera Hindia makin aman.</li>
+            <li><strong>Kesamaan Pola Kepercayaan Lokal:</strong> Kepercayaan asli Nusantara (menghormati roh leluhur dan kekuatan alam) mudah menyatu dengan konsep dewa dan ritual Hindu.</li>
+            <li><strong>Daya Tarik Budaya &amp; Ilmu Pengetahuan:</strong> Masyarakat Nusantara kagum pada sistem tulisan (aksara Pallawa), arsitektur batu, dan pengobatan dari India.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Cara dan Strategi Penyebaran di Indonesia</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Pendekatan Istana (Top-Down):</strong> Mengajar dan menobatkan raja terlebih dahulu, sehingga rakyat mudah mengikuti.</li>
+            <li><strong>Akulturasi Budaya (Punden Berundak ke Candi):</strong> Bentuk bangunan suci lokal tetap dipakai sebagai dasar arsitektur candi (seperti Candi Prambanan dan candi-candi di Dieng).</li>
+            <li><strong>Pewayangan &amp; Seni Pertunjukan:</strong> Kisah Mahabharata dan Ramayana disisipi tokoh lokal Nusantara seperti Punakawan (Semar, Gareng, Petruk, Bagong).</li>
+            <li><strong>Sistem Pendidikan Asrama/Mandala:</strong> Membangun padepokan di lereng gunung untuk belajar sastra, filsafat, dan kanuragan.</li>
+            <li><strong>Perdagangan &amp; Perkawinan:</strong> Interaksi keseharian di pelabuhan dan pedesaan pesisir.</li>
+            <li><strong>Upacara Adat &amp; Kalender Saka:</strong> Memadukan siklus panen lokal dengan hari raya dan kalender Hindu.</li>
+            <li><strong>Integrasi Kepercayaan Lokal (Hindu Nusantara):</strong> Di era modern, tradisi lokal seperti Kaharingan di Kalimantan diintegrasikan menjadi Hindu Kaharingan agar diakui negara.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Daerah Konsentrasi Mayoritas &amp; Perkembangan Kini</h3>
+      <p>
+        Menurut data Dukcapil Kemendagri 2025, umat Hindu berjumlah <strong>4,78 juta jiwa (1,66%)</strong>.
+        Daerah mayoritas mutlak berada di Provinsi Bali (3,8 juta jiwa atau sekitar 86% penduduk Bali).
+        Selain itu, terdapat konsentrasi komunitas Hindu yang besar di Kalimantan Tengah (152 ribu jiwa, mayoritas Hindu Kaharingan),
+        NTB (135 ribu jiwa, terutama Lombok), Lampung (130 ribu jiwa), Sulawesi Tengah (114 ribu jiwa),
+        dan Jawa Timur (104 ribu jiwa, termasuk Suku Tengger di Bromo dan Banyuwangi).
+      </p>
+      <div class="note">
+        Kini umat Hindu bernaung di bawah <strong>Parisada Hindu Dharma Indonesia (PHDI)</strong>
+        dan terus menjaga warisan budaya serta pariwisata religi Indonesia.
+      </div>
+    </article>
+
+    <!-- ============================ 5. BUDDHA ============================ -->
+    <article class="religion" id="buddha" data-accent="buddha">
+      <div class="religion-head">
+        <div class="religion-num">5</div>
+        <div>
+          <h2>Agama Buddha</h2>
+          <p class="religion-sub">Apa itu Buddha, siapa Tuhannya, dan pembawa pertamanya?</p>
+        </div>
+      </div>
+
+      <p>
+        Buddha (Buddha Dharma) adalah agama sekaligus ajaran kebijaksanaan yang berfokus pada pembebasan manusia dari penderitaan
+        (<em>Dukkha</em>) melalui pemahaman tentang Empat Kebenaran Mulia dan Jalan Mulia Berunsur Delapan. Dalam agama Buddha,
+        konsep Tuhan tidak berbentuk sosok personal yang menciptakan atau menghukum, melainkan hukum kebenaran mutlak yang kekal
+        dan tidak terlahirkan—di Indonesia dirumuskan secara resmi dengan istilah <strong>Sanghyang Adi Buddha</strong>
+        (Tuhan Yang Maha Esa dalam tradisi Buddhis Indonesia), sementara sosok seperti Buddha Gautama dan para Bodhisattva
+        adalah guru agung yang telah mencapai pencerahan sempurna, bukan "dewa pencipta". Pembawa ajaran Buddha pertama kali di dunia
+        adalah <strong>Pangeran Siddhartha Gautama</strong> (yang kemudian menjadi Buddha Gautama) pada abad ke-6 SM di India Utara.
+      </p>
+
+      <h3 class="sub-head">Kitab Suci Tripitaka: Bedah Isi &amp; 7 Ciri Fisiknya</h3>
+      <p>
+        Kitab suci agama Buddha disebut <strong>Tripitaka</strong> (bahasa Sanskerta) atau <strong>Tipitaka</strong> (bahasa Pali),
+        yang secara harfiah berarti "Tiga Keranjang" (Tri = tiga, Pitaka = keranjang/wadah ajaran).
+      </p>
+
+      <details class="accordion-box" open>
+        <summary>Bedah Isi Lengkap Tripitaka (3 Kelompok Ajaran)</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Vinaya Pitaka (Keranjang Disiplin):</strong> Berisi aturan tata tertib hidup bagi para biksu (Bhikkhu) dan biksuni (Bhikkhuni), mencakup 227 aturan dasar bagi biksu (Patimokkha), tata cara upacara, dan sejarah berdirinya komunitas Sangha.</li>
+            <li><strong>Sutta Pitaka (Keranjang Khotbah):</strong> Merupakan bagian terbesar yang berisi ribuan khotbah, dialog, dan perumpamaan Buddha Gautama kepada berbagai kalangan. Terbagi ke dalam 5 Nikaya (Digha, Majjhima, Samyutta, Anguttara, dan Khuddaka Nikaya yang di dalamnya terdapat kitab populer Dhammapada dan kisah Jataka).</li>
+            <li><strong>Abhidhamma Pitaka (Keranjang Ajaran Luhur/Filsafat):</strong> Terdiri dari 7 kitab yang membedah secara sangat analitis tentang psikologi manusia, hakikat kesadaran/pikiran, materi, dan hukum sebab-akibat tertinggi (Nibbana).</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Ciri-Ciri Bentuk Fisik Kitab Suci Tripitaka</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Bukan satu buku tunggal, melainkan satu set ensiklopedia raksasa yang bisa mencapai 40 hingga 45 jilid buku tebal jika dicetak lengkap dalam bahasa Pali/Indonesia.</li>
+            <li>Naskah kuno awalnya ditulis di atas daun tal/lontar yang diikat memanjang dan disimpan dalam tiga keranjang terpisah (itulah asal nama Tripitaka).</li>
+            <li>Di Indonesia, kitab yang paling sering dibaca umat sehari-hari adalah versi ringkasannya seperti Dhammapada atau Paritta Suci (buku doa harian).</li>
+            <li>Menggunakan bahasa Pali (untuk tradisi Theravada) atau bahasa Sanskerta/Mandarin (untuk tradisi Mahayana), biasanya dicetak berdampingan dengan terjemahan bahasa Indonesia.</li>
+            <li>Sampulnya sering dihiasi simbol Roda Dharma (Dharmachakra) berjari-jari delapan atau bunga teratai (Padma).</li>
+            <li>Penomoran di dalamnya menggunakan struktur Nikaya, Vagga, dan Sutta (bukan surat/ayat seperti Al-Qur'an atau pasal/ayat seperti Alkitab).</li>
+            <li>Versi buku cetaknya umumnya berwarna kuning safron, cokelat keemasan, atau merah marun dengan jilid hardcover yang kokoh.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Sejarah Masuk ke Indonesia &amp; 5 Teori Kedatangannya</h3>
+      <p>
+        Agama Buddha mulai masuk ke Indonesia sekitar abad ke-2 hingga ke-5 Masehi (dibuktikan dengan penemuan arca Buddha
+        gaya Amarawati tertua di Sempaga, Sulawesi Selatan, serta catatan peziarah Tiongkok Fa-Hien tahun 414 M yang melihat
+        penganut Buddha di Jawa). Puncak kejayaannya terjadi pada abad ke-7 hingga ke-11 Masehi di bawah Kerajaan Sriwijaya
+        (Palembang) dan Dinasti Syailendra (Jawa Tengah) yang membangun Candi Borobudur.
+      </p>
+      <ol class="list-num">
+        <li><strong>Teori Waisya:</strong> Para pedagang Buddhis dari India dan Tiongkok singgah di pelabuhan Nusantara sambil memperkenalkan ajaran Buddha kepada warga sekitar.</li>
+        <li><strong>Teori Misi Dharmaduta (Para Biksu):</strong> Biksu-biksu pengelana dari India (seperti Gunawarman di abad ke-5 M) berlayar khusus untuk menyebarkan Dharma ke Kerajaan Tarumanegara, Jawa, dan Sumatera.</li>
+        <li><strong>Teori Arus Balik:</strong> Pelajar dan biksu Nusantara pergi belajar ke pusat pendidikan Buddha dunia di Universitas Nalanda (India), lalu pulang membangun pusat belajar di Sriwijaya (seperti mahaguru Sakyakirti dan Dharmapala).</li>
+        <li><strong>Teori Ksatria:</strong> Pengaruh bangsawan dan penguasa maritim yang mengadopsi ajaran Buddha untuk memperkuat jaringan diplomasi dengan Dinasti Tang di Tiongkok dan Dinasti Pala di India.</li>
+        <li><strong>Teori Brahmana / Cendekiawan:</strong> Kalangan terpelajar dan penulis naskah Sanskerta yang membawa literatur filsafat Buddha Mahayana dan Theravada ke lingkungan keraton Nusantara.</li>
+      </ol>
+
+      <h3 class="sub-head">7 Tujuan &amp; Misi, 7 Alasan Logis, dan 7 Strategi Penyebaran</h3>
+
+      <details class="accordion-box" open>
+        <summary>7 Tujuan dan Misi Detail</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Membebaskan semua makhluk dari penderitaan (Dukkha) dan lingkaran kelahiran kembali (Samsara).</li>
+            <li>Mengajarkan welas asih (Karuna) dan cinta kasih universal (Metta) tanpa kekerasan.</li>
+            <li>Menanamkan pengendalian diri, kesadaran penuh (mindfulness), dan kebijaksanaan melalui meditasi.</li>
+            <li>Menjadikan Nusantara (khususnya Sriwijaya) sebagai pusat pembelajaran bahasa Sanskerta dan Dharma tingkat internasional.</li>
+            <li>Membangun masyarakat yang etis melalui pelaksanaan Pancasila Buddhis (tidak membunuh, tidak mencuri, tidak berbuat asusila, tidak berbohong, tidak mabuk).</li>
+            <li>Menghapus sekat kasta karena dalam Buddha semua manusia punya potensi mencapai pencerahan.</li>
+            <li>Mewujudkan ketenangan batin individu demi keharmonisan negara.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Alasan Logis Mengapa Mereka Datang &amp; Menyebarkan Agama</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Anjuran Langsung Buddha:</strong> Buddha Gautama berpesan kepada para biksu awal agar pergi menyebarkan Dharma demi kebahagiaan banyak makhluk.</li>
+            <li><strong>Dukungan Penguasa Maritim:</strong> Raja-raja Sriwijaya mendukung penuh agama Buddha karena mempermudah hubungan dagang dan diplomasi dengan Kekaisaran Tiongkok yang mayoritas Buddhis.</li>
+            <li><strong>Posisi Persinggahan Biksu Tiongkok-India:</strong> Nusantara adalah jalur laut wajib bagi biksu Tiongkok (seperti I-Tsing tahun 671 M) yang hendak belajar ke India; mereka singgah bertahun-tahun di Sriwijaya.</li>
+            <li><strong>Sifat Ajaran yang Damai &amp; Rasional:</strong> Ajaran Buddha mudah diterima karena mengajak orang membuktikan kebenaran lewat pengalaman, bukan paksaan.</li>
+            <li><strong>Tidak Mengenal Kasta:</strong> Menarik minat masyarakat umum yang menginginkan kesetaraan spiritual.</li>
+            <li><strong>Keunggulan Ilmu Filsafat &amp; Pengobatan:</strong> Biara Buddha di zaman kuno juga berfungsi sebagai pusat ilmu pengetahuan dan tabib.</li>
+            <li><strong>Keselarasan dengan Budaya Lokal:</strong> Ajaran Buddha di Jawa bahkan bisa hidup rukun berdampingan dengan Hindu Siwa (konsep Siwa-Buddha di era Majapahit).</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Cara dan Strategi Penyebaran di Indonesia</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Mendirikan Pusat Pendidikan Internasional:</strong> Sriwijaya menampung ribuan biksu dari berbagai negara untuk belajar bahasa Sanskerta sebelum ke India.</li>
+            <li><strong>Pembangunan Monumen &amp; Candi Megah:</strong> Candi Borobudur, Candi Mendut, dan Candi Muaro Jambi dibangun sebagai "buku cerita batu" agar rakyat awam bisa belajar ajaran Buddha lewat relief gambar.</li>
+            <li><strong>Jalur Diplomasi Kerajaan:</strong> Mengirim utusan biksu dan pelajar ke Nalanda (India) serta Tiongkok.</li>
+            <li><strong>Khotbah &amp; Meditasi Terbuka:</strong> Biksu berbaur dengan masyarakat melalui tradisi Pindapatta (menerima sedekah makanan) sambil berdialog.</li>
+            <li><strong>Penerjemahan Kitab &amp; Sastra:</strong> Menggubah kitab-kitab Buddha ke dalam bahasa Jawa Kuno (misalnya kitab Sang Hyang Kamahayanikan dan kakawin Sutasoma karya Mpu Tantular yang melahirkan semboyan "Bhinneka Tunggal Ika").</li>
+            <li><strong>Akulturasi Budaya (Waisak &amp; Tradisi Lokal):</strong> Merayakan hari suci dengan tradisi lokal yang damai.</li>
+            <li><strong>Kebangkitan Modern Abad ke-20:</strong> Pasca-kemerdekaan, tokoh seperti Bhikkhu Ashin Jinarakkhita menghidupkan kembali organisasi Buddha nasional (WALUBI/Permabudhi) dan tradisi Waisak di Candi Borobudur.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Daerah Konsentrasi Mayoritas &amp; Perkembangan Kini</h3>
+      <p>
+        Menurut data Dukcapil Kemendagri 2025, umat Buddha berjumlah <strong>1,99 juta jiwa (0,69%)</strong>.
+        Karena tersebar di berbagai kota perdagangan, tidak ada satu provinsi yang mayoritas absolut Buddha,
+        namun konsentrasi penduduk terbanyak berada di DKI Jakarta (373 ribu jiwa), Sumatera Utara (346 ribu jiwa,
+        khususnya di Medan dan Pematangsiantar), Kalimantan Barat (300 ribu jiwa), Banten (153 ribu jiwa),
+        Kepulauan Riau (151 ribu jiwa), dan Riau (137 ribu jiwa).
+      </p>
+      <div class="note">
+        Saat ini, berbagai aliran Buddha (Theravada, Mahayana, Tantrayana, Tridharma) hidup rukun di Indonesia dan
+        perayaan Hari Raya Waisak Nasional di Borobudur menjadi magnet wisata spiritual dunia.
+      </div>
+    </article>
+
+    <!-- =========================== 6. KHONGHUCU =========================== -->
+    <article class="religion" id="khonghucu" data-accent="khonghucu">
+      <div class="religion-head">
+        <div class="religion-num">6</div>
+        <div>
+          <h2>Agama Khonghucu</h2>
+          <p class="religion-sub">Apa itu Khonghucu, siapa Tuhannya, dan pembawa pertamanya?</p>
+        </div>
+      </div>
+
+      <p>
+        Agama Khonghucu (atau <em>Ru Jiao</em>, artinya Agama bagi Kaum Terpelajar/Budiman) adalah ajaran moral, etika, sosial,
+        dan spiritual yang mengajarkan keselarasan manusia dengan kehendak Tuhan dan alam semesta melalui kebajikan (Ren),
+        kebenaran (Yi), kesusilaan (Li), kebijaksanaan (Zhi), dan dapat dipercaya (Xin). Tuhan Yang Maha Esa dalam agama
+        Khonghucu disebut <strong>Tian</strong> (Tuhan Yang Maha Kuasa) atau <strong>Shang Di</strong> (Tuhan Yang Maha Tinggi),
+        sedangkan Nabi Khongcu bukanlah Tuhan, melainkan nabi pembawa ajaran. Pembawa ajaran pertamanya adalah
+        <strong>Nabi Kongzi</strong> (Khonghucu / Konfusius) yang hidup pada tahun 551–479 SM di Negeri Lu, Tiongkok
+        (yang meneruskan dan membukukan ajaran para nabi purba sebelumnya).
+      </p>
+
+      <h3 class="sub-head">Kitab Suci Si Shu &amp; Wu Jing: Bedah Isi &amp; 7 Ciri Fisiknya</h3>
+      <p>
+        Agama Khonghucu memiliki dua kumpulan kitab suci utama, yaitu <strong>Kitab Si Shu (Kitab Yang Empat)</strong>
+        dan <strong>Kitab Wu Jing (Kitab Yang Lima)</strong> (Gramedia Literasi).
+      </p>
+
+      <details class="accordion-box" open>
+        <summary>Bedah Isi Lengkap: Kitab Si Shu (Kitab Yang Empat)</summary>
+        <div class="accordion-body">
+          <p class="mb-2">Ajaran inti Nabi Khongcu &amp; Mengzi:</p>
+          <ol class="list-num">
+            <li><strong>Da Xue / Thai Hak (Ajaran Besar):</strong> Membahas cara membina diri, membereskan keluarga, mengatur negara, hingga menciptakan damai di dunia.</li>
+            <li><strong>Zhong Yong / Tiong Yong (Tengah Sempurna):</strong> Mengajarkan keseimbangan hidup, ketulusan hati, dan cara menepati hukum Tuhan (Tian).</li>
+            <li><strong>Lun Yu / Lun Gi (Sabda Suci):</strong> Kumpulan dialog dan nasihat langsung Nabi Khongcu bersama murid-muridnya tentang etika, kepemimpinan, dan bakti kepada orang tua.</li>
+            <li><strong>Meng Zi / Bing Cu (Kitab Bingcu):</strong> Penjabaran ajaran Nabi Khongcu oleh murid penerusnya tentang sifat dasar manusia yang pada dasarnya baik.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>Bedah Isi Lengkap: Kitab Wu Jing (Kitab Yang Lima)</summary>
+        <div class="accordion-body">
+          <p class="mb-2">Kitab Nabi Purba yang Disusun Ulang Nabi Khongcu:</p>
+          <ol class="list-num">
+            <li><strong>Shi Jing (Kitab Sajak/Puisi):</strong> Kumpulan 305 puisi klasik tentang moralitas, rakyat, dan upacara.</li>
+            <li><strong>Shu Jing (Kitab Hikayat/Sejarah):</strong> Catatan sejarah dan teladan kepemimpinan para raja suci Tiongkok kuno.</li>
+            <li><strong>Yi Jing (Kitab Perubahan):</strong> Filsafat tentang dinamika alam semesta (Yin-Yang) dan perubahan hidup.</li>
+            <li><strong>Li Jing (Kitab Kesusilaan):</strong> Pedoman tata krama, upacara penghormatan leluhur, dan etika sosial.</li>
+            <li><strong>Chun Qiu Jing (Kitab Sejarah Musim Semi &amp; Gugur):</strong> Catatan sejarah Negeri Lu yang mengajarkan keadilan dan hukuman moral bagi penguasa zalim.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Ciri-Ciri Bentuk Fisik Kitab Suci Khonghucu</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Terdiri dari 9 kitab yang terbagi dalam dua seri (4 Kitab Si Shu dan 5 Kitab Wu Jing)—umumnya dicetak dalam beberapa jilid terpisah, meski versi ringkas Si Shu sering disatukan dalam satu buku.</li>
+            <li>Teks aslinya menggunakan aksara Han (Mandarin klasik) yang di Indonesia disandingkan dengan lafal Hanyu Pinyin / dialek Hokkian serta terjemahan bahasa Indonesia.</li>
+            <li>Secara tradisional, naskah kuno Tiongkok dibaca secara vertikal (dari atas ke bawah) dan dari kanan ke kiri, meski cetakan modern di Indonesia sudah memakai format horizontal kiri ke kanan agar mudah dibaca.</li>
+            <li>Sering mencantumkan lambang "Mu Duo" (Genta Rohani) yang menjadi simbol resmi agama Khonghucu (bermakna panggilan menyadarkan umat manusia).</li>
+            <li>Susunannya berbentuk bab, pasal, dan ayat pendek berisi dialog tanya-jawab antara Nabi Khongcu dan para muridnya.</li>
+            <li>Pada cetakan terbitan resmi Majelis Tinggi Agama Khonghucu Indonesia (MATAKIN), sampulnya sering berwarna merah tua, kuning emas, atau biru klasik.</li>
+            <li>Dilengkapi komentar atau tafsir klasik (seperti tafsir Zhu Xi) di bagian bawah atau setelah ayat untuk menjelaskan makna filosofis aksara Tiongkok kuno.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Sejarah Masuk ke Indonesia &amp; 5 Teori Kedatangannya</h3>
+      <p>
+        Ajaran Khonghucu mulai masuk ke Nusantara secara bertahap seiring gelombang kedatangan perantau dan pedagang Tiongkok
+        sejak abad ke-14 hingga ke-17 Masehi (menguat di era pelayaran Laksamana Cheng Ho tahun 1405–1433 dan masa kolonial VOC),
+        lalu terlembaga secara modern di Indonesia sejak tahun 1900 (berdirinya Tiong Hoa Hwee Koan / THHK di Batavia),
+        1918 (Khong Kauw Hwee di Solo), hingga berdirinya MATAKIN pada tahun 1955 (MATAKIN).
+      </p>
+      <ol class="list-num">
+        <li><strong>Teori Perdagangan Maritim Tiongkok Kuno:</strong> Pedagang dari Tiongkok Selatan (Fujian/Guangdong) membawa tradisi penghormatan leluhur dan etika Khonghucu saat bermukim di pelabuhan Jawa dan Sumatera.</li>
+        <li><strong>Teori Pelayaran Diplomasi (Era Cheng Ho):</strong> Ekspedisi Dinasti Ming yang menjalin persahabatan dengan Majapahit dan kesultanan pesisir turut memperkuat komunitas Tionghoa muslim maupun non-muslim yang menjaga tradisi Konfusian.</li>
+        <li><strong>Teori Migrasi Pekerja Kolonial (Abad ke-18 &amp; ke-19):</strong> Datangnya ribuan pekerja tambang timah (Bangka Belitung), tambang emas (Kalimantan Barat), dan perkebunan (Sumatera Timur) yang membawa kitab, klenteng/Litang, dan tradisi keluarga Khonghucu.</li>
+        <li><strong>Teori Kebangkitan Pendidikan THHK (Tahun 1900):</strong> Pendirian sekolah Tiong Hoa Hwee Koan di Batavia oleh Phoa Keng Hek dan kawan-kawan yang secara sadar menjadikan ajaran Nabi Khongcu sebagai dasar moral dan agama resmi masyarakat Tionghoa Nusantara.</li>
+        <li><strong>Teori Pelembagaan Agama Modern di Indonesia (1918–1955):</strong> Transformasi Khonghucu dari sekadar tradisi budaya menjadi agama yang terstruktur dengan tempat ibadah (Litang), rohaniwan (Haksu, Wenshi, Jiaosheng), dan organisasi MATAKIN.</li>
+      </ol>
+
+      <h3 class="sub-head">7 Tujuan &amp; Misi, 7 Alasan Logis, dan 7 Strategi Penyebaran</h3>
+
+      <details class="accordion-box" open>
+        <summary>7 Tujuan dan Misi Detail</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li>Membentuk manusia yang berbudi luhur (Junzi) yang selalu mengutamakan kebenaran dan kepantasan.</li>
+            <li>Memperkuat keharmonisan keluarga melalui nilai bakti kepada orang tua dan penghormatan kepada leluhur (Xiao).</li>
+            <li>Menanamkan kejujuran dan integritas dalam berdagang maupun bekerja.</li>
+            <li>Menjaga warisan ajaran moral para nabi purba agar tidak hilang di perantauan.</li>
+            <li>Membangun sekolah untuk menaikkan derajat pendidikan generasi muda Tionghoa-Indonesia.</li>
+            <li>Menciptakan kedamaian sosial melalui prinsip emas: "Apa yang diri sendiri tiada inginkan, janganlah dilakukan terhadap orang lain."</li>
+            <li>Mengakomodasi pengakuan hukum dan hak sipil umat Khonghucu sebagai warga negara Indonesia yang setara.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Alasan Logis Mengapa Mereka Datang &amp; Menyebarkan Agama</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Ikatan Budaya Perantau:</strong> Perantau Tiongkok di Nusantara membutuhkan pegangan moral dan identitas spiritual agar tidak tercerabut dari akar keluarganya.</li>
+            <li><strong>Diskriminasi Pendidikan Era Kolonial:</strong> Anak-anak Tionghoa saat itu sulit masuk sekolah Belanda, sehingga mereka mendirikan sekolah sendiri (THHK) berbasis ajaran Khonghucu.</li>
+            <li><strong>Kebutuhan Etika Bisnis:</strong> Nilai kepercayaan (Xin) dalam Khonghucu menjadi kunci sukses jaringan perdagangan perantau.</li>
+            <li><strong>Tantangan Modernitas Awal Abad ke-20:</strong> Munculnya gerakan pembaruan di Tiongkok (Kang Youwei) menginspirasi tokoh Tionghoa di Jawa untuk mengembalikan ajaran murni Nabi Khongcu.</li>
+            <li><strong>Penyesuaian dengan Ideologi Pancasila:</strong> Agar diakui negara Indonesia, umat Khonghucu merumuskan struktur teologi yang menegaskan keesaan Tuhan (Tian).</li>
+            <li><strong>Perjuangan Hak Sipil Era Reformasi:</strong> Pembatasan pada masa Orde Baru (Inpres No. 14 Tahun 1967) justru memicu solidaritas tokoh Khonghucu bersama tokoh lintas agama (termasuk Gus Dur) untuk memperjuangkan keadilan (Kampung Gusdurian).</li>
+            <li><strong>Sifat Ajaran yang Inklusif:</strong> Ajaran moral Khonghucu bersifat universal sehingga mudah diterima di lingkungan masyarakat Indonesia yang menjunjung tinggi sopan santun.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-box">
+        <summary>7 Cara dan Strategi Penyebaran di Indonesia</summary>
+        <div class="accordion-body">
+          <ol class="list-num">
+            <li><strong>Pendidikan Sekolah THHK:</strong> Mengajarkan budi pekerti Khonghucu dan bahasa kepada anak-anak di seluruh Nusantara.</li>
+            <li><strong>Pendirian Organisasi Keagamaan (MAKIN &amp; MATAKIN):</strong> Membentuk majelis di tingkat kota hingga pusat untuk membina umat.</li>
+            <li><strong>Penerjemahan Kitab ke Bahasa Melayu/Indonesia:</strong> Sejak awal abad ke-20, kitab Si Shu diterjemahkan ke bahasa Melayu agar generasi Tionghoa peranakan yang tidak bisa Mandarin tetap bisa belajar.</li>
+            <li><strong>Pembangunan Tempat Ibadah Litang:</strong> Selain klenteng tradisional (Bio), umat Khonghucu mendirikan Litang (balai kebaktian) khusus ibadah mingguan seperti sekolah dan kebaktian umum.</li>
+            <li><strong>Akulturasi Budaya Lokal:</strong> Di beberapa daerah seperti Yogyakarta dan Jawa Tengah, umat Khonghucu memadukan upacara sembahyang dengan tumpeng Jawa sebagai simbol syukur lokal (UIN Sunan Kalijaga).</li>
+            <li><strong>Penerbitan Media &amp; Jurnal:</strong> Menerbitkan majalah seperti Khong Kauw Goat Po untuk menyebarkan pemikiran keagamaan.</li>
+            <li><strong>Diplomasi &amp; Advokasi Hukum:</strong> Bekerja sama dengan tokoh nasional seperti KH. Abdurrahman Wahid (Gus Dur) hingga terbit Keppres No. 6 Tahun 2000 yang mencabut larangan adat/agama Tionghoa dan memulihkan pengakuan penuh agama Khonghucu.</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 class="sub-head">Daerah Konsentrasi Mayoritas &amp; Perkembangan Kini</h3>
+      <p>
+        Menurut data Dukcapil Kemendagri 2025, umat Khonghucu yang tercatat secara administratif berjumlah
+        <strong>78.339 jiwa (0,03%)</strong>. Konsentrasi penduduk terbesar berada di Kepulauan Bangka Belitung
+        (30.219 jiwa—terbanyak se-Indonesia), disusul Kalimantan Barat (17.770 jiwa, terutama Singkawang dan Pontianak),
+        Jawa Barat (12.465 jiwa), Kepulauan Riau (3.255 jiwa), dan Banten (2.775 jiwa).
+      </p>
+      <div class="note">
+        Sejak era Reformasi, Tahun Baru Imlek resmi menjadi hari libur nasional, dan umat Khonghucu bebas beribadah
+        serta merayakan hari besar seperti Imlek, Cap Go Meh, dan Hari Lahir Nabi Khongcu dengan aman.
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- =====================================================================
+     DEMOGRAFI (Visualisasi angka)
+===================================================================== -->
+<section class="section" id="demografi">
+  <div class="container">
+    <span class="eyebrow">Demografi 2025</span>
+    <h2 class="mb-2">Sebaran Pemeluk Agama di Indonesia</h2>
+    <p class="text-soft mb-4" style="max-width:70ch;">
+      Angka di bawah menggambarkan proporsi dan jumlah pemeluk tiap agama menurut Data Kependudukan Bersih Semester II 2025
+      (Ditjen Dukcapil Kemendagri &amp; Databoks Katadata). Bilah dibuat murni dengan CSS (tanpa JavaScript).
+    </p>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card-soft">
+
+          <div class="demo-row">
+            <div class="demo-top"><strong>Islam</strong><span>251,26 juta · 87,15%</span></div>
+            <div class="demo-bar"><i style="width:87.15%;background:#16a34a;"></i></div>
+          </div>
+
+          <div class="demo-row">
+            <div class="demo-top"><strong>Kristen Protestan</strong><span>21,24 juta · 7,37%</span></div>
+            <div class="demo-bar"><i style="width:7.37%;background:#2563eb;"></i></div>
+          </div>
+
+          <div class="demo-row">
+            <div class="demo-top"><strong>Katolik</strong><span>8,86 juta · 3,07%</span></div>
+            <div class="demo-bar"><i style="width:3.07%;background:#7c3aed;"></i></div>
+          </div>
+
+          <div class="demo-row">
+            <div class="demo-top"><strong>Hindu</strong><span>4,78 juta · 1,66%</span></div>
+            <div class="demo-bar"><i style="width:1.66%;background:#ea580c;"></i></div>
+          </div>
+
+          <div class="demo-row">
+            <div class="demo-top"><strong>Buddha</strong><span>1,99 juta · 0,69%</span></div>
+            <div class="demo-bar"><i style="width:0.69%;background:#d97706;"></i></div>
+          </div>
+
+          <div class="demo-row mb-0">
+            <div class="demo-top"><strong>Khonghucu</strong><span>78.339 jiwa · 0,03%</span></div>
+            <div class="demo-bar"><i style="width:0.03%;background:#dc2626;"></i></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card-soft h-100">
+          <h3 class="sub-head" style="margin-top:0;">Tabel Ringkas</h3>
+          <ul class="bio-list">
+            <li><b>Total Penduduk</b><span>± 288,3 juta jiwa</span></li>
+            <li><b>Islam</b><span>251,26 juta (87,15%)</span></li>
+            <li><b>Kristen Protestan</b><span>21,24 juta (7,37%)</span></li>
+            <li><b>Katolik</b><span>8,86 juta (3,07%)</span></li>
+            <li><b>Hindu</b><span>4,78 juta (1,66%)</span></li>
+            <li><b>Buddha</b><span>1,99 juta (0,69%)</span></li>
+            <li><b>Khonghucu</b><span>78.339 jiwa (0,03%)</span></li>
+          </ul>
+          <p class="text-soft small mb-0 mt-2">Sumber: Ditjen Dukcapil Kemendagri &amp; Databoks Katadata, Semester II 2025.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     KESIMPULAN & PESAN
+===================================================================== -->
+<section class="section" id="kesimpulan">
+  <div class="container">
+
+    <span class="eyebrow">Penutup</span>
+    <h2 class="mb-4">Rangkuman, Kesimpulan, dan Pesan untuk Indonesia</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card-soft h-100">
+          <h3 class="sub-head" style="margin-top:0;">Rangkuman Singkat</h3>
+          <p>
+            Keenam agama di Indonesia—Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Khonghucu—memiliki akar sejarah panjang
+            yang masuk ke Nusantara melalui jalur perdagangan maritim, diplomasi kerajaan, pendidikan, pelayanan sosial,
+            hingga akulturasi budaya. Tidak ada satu pun dari keenam agama ini yang datang ke Indonesia dengan menghapus total budaya
+            asli Nusantara; semuanya justru memperkaya khazanah seni, bahasa, arsitektur, hingga sistem pendidikan kita.
+          </p>
+          <p class="mb-0">
+            Secara demografi saat ini, Islam menjadi mayoritas mutlak (87,15%), namun wilayah timur, sebagian Sumatera, Kalimantan,
+            dan Bali menjadi rumah mayoritas atau konsentrasi besar bagi saudara-saudara Kristen, Katolik, Hindu, Buddha, dan Khonghucu.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card-soft h-100">
+          <h3 class="sub-head" style="margin-top:0;">Kesimpulan</h3>
+          <p>
+            Indonesia bukan negara agama tunggal, dan bukan pula negara sekuler yang menyingkirkan agama. Indonesia adalah
+            negara berketuhanan yang merangkul semua keyakinan dalam bingkai <strong>Pancasila</strong> dan
+            <strong>Bhinneka Tunggal Ika</strong>.
+          </p>
+          <p class="mb-0">
+            Sejarah membuktikan bahwa ketika keenam pemeluk agama ini saling menghormati, Nusantara mampu melahirkan peradaban besar—
+            mulai dari kejayaan maritim Sriwijaya dan Majapahit, berkembangnya kesultanan Islam yang makmur,
+            hingga perjuangan kemerdekaan 1945 yang melibatkan pahlawan dari semua golongan agama.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-soft mt-4">
+      <span class="eyebrow gold">Pesan untuk Negara Indonesia yang Mayoritas Islam</span>
+      <p>
+        Sebagai kelompok mayoritas terbesar (lebih dari 251 juta jiwa), umat Islam di Indonesia memegang peran kunci paling menentukan
+        dalam menjaga ketenangan dan keutuhan bangsa. Berikut beberapa pesan penting untuk kita renungkan bersama.
+      </p>
+      <ol class="list-num">
+        <li><strong>Mayoritas adalah Pelindung, Bukan Penindas:</strong> Dalam ajaran Islam sendiri, prinsip <em>Rahmatan lil 'Alamin</em> (rahmat bagi seluruh alam) menuntut umat mayoritas menjadi pelindung yang aman dan nyaman bagi saudara-saudara minoritas—persis seperti teladan ulama dan pemimpin bangsa seperti KH. Abdurrahman Wahid (Gus Dur) yang membela hak sipil umat Khonghucu dan kelompok minoritas lainnya.</li>
+        <li><strong>Jangan Mudah Terprovokasi Isu SARA:</strong> Perbedaan konsep ketuhanan atau isi kitab suci adalah fakta teologis yang harus dihormati (<em>Lakum dinukum waliyadin</em> — bagimu agamamu, bagiku agamaku), bukan alasan untuk membenci atau mendiskriminasi tetangga di dunia nyata.</li>
+        <li><strong>Bangun Toleransi yang Aktif, Bukan Sekadar Diam:</strong> Toleransi bukan cuma berarti "tidak mengganggu", melainkan mau saling mengenal sejarah, bekerja sama dalam kegiatan sosial, bencana alam, ekonomi, dan menjaga rumah ibadah masing-masing saat hari raya tiba.</li>
+        <li><strong>Menjadi Teladan Akhlak di Ruang Digital &amp; Nyata:</strong> Di era media sosial saat ini, menjaga lisan dan ketikan dari ujaran kebencian terhadap agama lain adalah bentuk nyata menjaga kedamaian negara Indonesia agar tetap tenang, tenteram, dan disegani dunia.</li>
+      </ol>
+      <p class="mb-0">
+        Kalau kita semua sadar bahwa Indonesia dibangun oleh keringat dan doa pemeluk keenam agama ini,
+        niscaya negeri kita bakal terus damai sampai anak cucu nanti!
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================================
+     PROFIL PEMBUAT / PORTOFOLIO
+===================================================================== -->
+<section class="section" id="pembuat">
+  <div class="container">
+
+    <span class="eyebrow">Tentang Pembuat</span>
+    <h2 class="mb-4">Profil &amp; Portofolio Pembuat Website</h2>
+
+    <!-- Kartu profil utama -->
+    <div class="profile-card">
+      <div class="avatar">HM</div>
+      <div>
+        <h2>Habib Muzakki Piliang</h2>
+        <p class="role">Aspiring Front-End Developer · Full-Stack Developer · Bug Hunter (OWASP ZAP)</p>
+        <p class="mb-0 text-soft">
+          Mahasiswa D4 Vokasi Teknik Informatika, Universitas Harkat Negeri Tegal. Menyukai coding praktis dan aplikatif
+          dibanding teori akademik; aktif membangun website sejarah, portofolio, dan fandom, serta mendalami
+          keamanan web (bug hunting) dan pengembangan front-end.
+        </p>
+        <div class="profile-meta">
+          <span class="chip grad">Gen Z Inti · 2007</span>
+          <span class="chip">Minangkabau — Piliang</span>
+          <span class="chip">Bukittinggi, Sumatra Barat</span>
+          <span class="chip">Berdomisili di Kota Serang, Banten</span>
+          <span class="chip">Alumni MAN 2 Kota Serang (2026) · Jurusan Agama</span>
+          <span class="chip">Angkatan ke-34 ASCENDRIA</span>
+          <span class="chip">OSN-S Informatika 2025</span>
+          <span class="chip">Finalis OSN-K Informatika 2025</span>
+          <span class="chip">Wota / Oshi JKT48</span>
+          <span class="chip">Penulis Pemula di Wattpad</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Biodata lengkap -->
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card-soft h-100">
+          <h3 class="sub-head" style="margin-top:0;">Biodata Singkat</h3>
+          <ul class="bio-list">
+            <li><b>Nama Lengkap</b><span>Habib Muzakki</span></li>
+            <li><b>Nama Panggilan</b><span>Habib</span></li>
+            <li><b>Marga</b><span>Piliang (Minangkabau)</span></li>
+            <li><b>Kelahiran</b><span>Bukittinggi, Sumatra Barat, Indonesia</span></li>
+            <li><b>Domisili</b><span>Kota Serang, Provinsi Banten</span></li>
+            <li><b>Tahun Lahir</b><span>2007 (Gen Z Inti)</span></li>
+            <li><b>Kampus</b><span>Universitas Harkat Negeri Tegal, Kota Tegal, Jawa Tengah</span></li>
+            <li><b>Jurusan</b><span>D4 (Sarjana Terapan) Teknik Informatika</span></li>
+            <li><b>Status Akademik</b><span>Mahasiswa Semester 1, Angkatan 2026</span></li>
+            <li><b>Pendidikan Sebelumnya</b><span>MAN 2 Kota Serang (lulus 2026), Jurusan Agama</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card-soft h-100">
+          <h3 class="sub-head" style="margin-top:0;">Prestasi &amp; Minat</h3>
+          <ul class="bio-list">
+            <li><b>OSN-S</b><span>OSN-S Informatika (2025) — selesai &amp; lolos</span></li>
+            <li><b>OSN-K</b><span>OSN-K Informatika (2025) — sampai tingkat kota</span></li>
+            <li><b>Prestasi</b><span>Medali Emas RSCI Informatika 2025</span></li>
+            <li><b>Prestasi</b><span>Medali Perak IOS Informatika 2025</span></li>
+            <li><b>Prestasi</b><span>Medali Perunggu SSO MAN Batam Informatika 2025</span></li>
+            <li><b>Kepanitiaan</b><span>Panitia Media &amp; Fashion, Acara ABG MAN 2 Kota Serang 2025</span></li>
+            <li><b>Minat</b><span>Front-End, Full-Stack, Bug Bounty (OWASP ZAP)</span></li>
+            <li><b>Hobi</b><span>Menulis novel di Wattpad &amp; blogging (Blogspot/Kompasiana)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech stack -->
+    <h3 class="sub-head mt-4">Teknologi &amp; Tools yang Dipelajari</h3>
+    <div class="chip-wrap">
+      <span class="chip">HTML5</span>
+      <span class="chip">CSS3</span>
+      <span class="chip">Bootstrap</span>
+      <span class="chip">JavaScript Dasar</span>
+      <span class="chip">Python Dasar</span>
+      <span class="chip">TypeScript Dasar</span>
+      <span class="chip">C++ Dasar</span>
+      <span class="chip">VS Code</span>
+      <span class="chip">GitHub</span>
+      <span class="chip">Vercel</span>
+      <span class="chip">Netlify</span>
+      <span class="chip">GitHub Pages</span>
+      <span class="chip">OWASP ZAP</span>
+      <span class="chip">Google Search Console</span>
+      <span class="chip">Trae AI</span>
+      <span class="chip">GitHub Copilot</span>
+    </div>
+
+    <!-- Portofolio: proyek utama -->
+    <h3 class="sub-head mt-4">Portofolio Proyek Utama</h3>
+    <div class="link-grid">
+      <a class="link-card lift" href="https://website-portofolio-baru-futuristik.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Portofolio</span>
+        <b>Website Portfolio Futuristik</b>
+        <span>Portofolio pribadi bertema futuristik &amp; bersih.</span>
+      </a>
+      <a class="link-card lift" href="https://website-futuristik-versi-2-baru.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Portofolio</span>
+        <b>Website Futuristik Baru V2</b>
+        <span>Versi kedua portofolio futuristik Habib Muzakki Piliang.</span>
+      </a>
+      <a class="link-card lift" href="https://habibmuzakkipiliang.github.io/website%5Fportofolio%5Fawal/" target="_blank" rel="noopener">
+        <span class="lc-tag">Portofolio</span>
+        <b>Website Awal (Portofolio)</b>
+        <span>Website portofolio digital &amp; web developer pertama.</span>
+      </a>
+      <a class="link-card lift" href="https://website-portofolio-jkt48-oshi-wota.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Fandom</span>
+        <b>Portofolio Fans JKT48 &amp; Sejarah 2011–2026</b>
+        <span>Wota &amp; oshi enthusiast portofolio.</span>
+      </a>
+      <a class="link-card lift" href="https://website-fandom-gunship-battle-3d.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Fandom</span>
+        <b>Game Gunship Battle 3D Android</b>
+        <span>Website fandom &amp; portofolio game.</span>
+      </a>
+      <a class="link-card lift" href="https://evolusi-coding-ai-komputer-teknologi.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Teknologi</span>
+        <b>Perjalanan Dunia Teknologi</b>
+        <span>Dari komputer pertama hingga AI masa kini.</span>
+      </a>
+      <a class="link-card lift" href="https://extension-vs-code-coding-modern-2026.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Teknologi</span>
+        <b>Extension VS Code Coding Modern 2026</b>
+        <span>Daftar ekstensi VS Code terbaru.</span>
+      </a>
+      <a class="link-card lift" href="https://daftar-versi-android-teknologi-hp.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Teknologi</span>
+        <b>Daftar Versi Android Smartphone</b>
+        <span>Katalog versi Android &amp; teknologi HP.</span>
+      </a>
+      <a class="link-card lift" href="https://github.com/habibmuzakkipiliang/Laporan%5FOWASP%5FZAP%5FCyberSecurity%5FHacker%5FHacking%5FBug%5FHunter%5FBug%5FBounty" target="_blank" rel="noopener">
+        <span class="lc-tag">Cyber Security</span>
+        <b>Laporan OWASP ZAP Bug Hunter</b>
+        <span>Laporan bug hunting &amp; cyber security.</span>
+      </a>
+      <a class="link-card lift" href="https://github.com/habibmuzakkipiliang/SERTIFIKAT%5FRESMI%5FLEGAL%5FDAN%5FBERIZIN" target="_blank" rel="noopener">
+        <span class="lc-tag">Sertifikat</span>
+        <b>Kumpulan Sertifikat Resmi</b>
+        <span>35 sertifikat &amp; piagam penghargaan.</span>
+      </a>
+    </div>
+
+    <!-- Portofolio: proyek sejarah -->
+    <h3 class="sub-head mt-4">Portofolio Web Sejarah</h3>
+    <div class="link-grid">
+      <a class="link-card lift" href="https://sejarah-kedatangan-chindo-tionghoa.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Sejarah Kedatangan Tionghoa (Chindo) ke Indonesia</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-cina-surabaya-dan-perkembangan-nya.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Jejak Emas Tionghoa Surabaya</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-cina-lasem-jawa-tengah.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Tiongkok Kecil di Pesisir Jawa: Lasem</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-cina-benteng-tangerang.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Cina Benteng Tangerang</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-cina-jakarta-indonesia.vercel.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Orang Cina Jakarta &amp; Pecinan Terbesar Dunia</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-bendera-marawa-minangkabau.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>MARAWA — Bendera Pusaka Orang Minang</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-banten-lama-cina-tionghoa.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Kesultanan Banten Lama &amp; Kota Kuno</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-pramuka-dunia-dan-indonesia.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Sejarah Lengkap Pramuka Dunia &amp; Indonesia</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-cheng-ho-ming-cina-tiongkok.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Laksamana Cheng Ho</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-voc-hindia-belanda-indonesia.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Mengenal VOC</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-eic-inggris-britania-raya.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Imperium Britania Raya, EIC &amp; Nusantara</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-tanam-paksa-belanda-indonesia.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Sejarah Tanam Paksa di Indonesia</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-lubang-jepang-bukittinggi.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Lubang Jepang Bukittinggi</b>
+      </a>
+      <a class="link-card lift" href="https://sejarah-dinasti-dan-era-tiongkok-cina.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Sejarah Dinasti dan Era Tiongkok</b>
+      </a>
+      <a class="link-card lift" href="https://murid-nabi-isa-hawariyyun.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Kaum Hawariyyun (12 Murid Nabi Isa AS)</b>
+      </a>
+      <a class="link-card lift" href="https://riwayat-pendidikan-habib-muzakki.netlify.app/" target="_blank" rel="noopener">
+        <span class="lc-tag">Sejarah</span><b>Riwayat Pendidikan</b>
+      </a>
+    </div>
+
+    <!-- Sosial media -->
+    <h3 class="sub-head mt-4">Hubungi &amp; Ikuti Saya</h3>
+    <div class="social-wrap">
+      <a class="social-btn" href="https://github.com/habibmuzakkipiliang" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a class="social-btn" href="https://www.linkedin.com/in/habib-muzakki-piliang/" target="_blank" rel="noopener">💼 LinkedIn</a>
+      <a class="social-btn" href="https://www.instagram.com/habib_muzakki_piliang/" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="social-btn" href="https://x.com/habib_muzakki12" target="_blank" rel="noopener">✖ X (Twitter)</a>
+      <a class="social-btn" href="https://www.youtube.com/@habib_muzakki_piliang" target="_blank" rel="noopener">▶ YouTube</a>
+      <a class="social-btn" href="https://tiktok.com/@habib_muzakki_piliang22" target="_blank" rel="noopener">🎵 TikTok</a>
+      <a class="social-btn" href="https://www.wattpad.com/user/habib_muzakki" target="_blank" rel="noopener">📖 Wattpad</a>
+      <a class="social-btn" href="https://linktr.ee/habib_muzakki_piliang" target="_blank" rel="noopener">🔗 Linktree</a>
+      <a class="social-btn" href="https://www.kompasiana.com/habibmuzakki3305" target="_blank" rel="noopener">✍ Kompasiana</a>
+      <a class="social-btn" href="mailto:habibmuzakki03@gmail.com">✉ Email</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================================
+     FOOTER
+===================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+
+      <div class="col-lg-5">
+        <a class="brand mb-2" href="#atas" style="text-decoration:none;">
+          <span class="brand-mark">6</span>
+          <span class="brand-text">Jejak 6 Agama<small>Nusantara</small></span>
+        </a>
+        <p class="text-soft small mb-2" style="max-width:45ch;">
+          Website sejarah edukatif tentang keenam agama di Indonesia. Dibuat untuk memperkuat toleransi,
+          bukan untuk memicu perpecahan.
+        </p>
+        <p class="text-soft small mb-0">
+          Sumber data: Ditjen Dukcapil Kemendagri &amp; Databoks Katadata (Semester II 2025).
+        </p>
+      </div>
+
+      <div class="col-lg-3">
+        <h5 class="mb-3">Navigasi</h5>
+        <div class="footer-links flex-column">
+          <a href="#ringkasan">Ringkasan</a>
+          <a href="#islam">Islam</a>
+          <a href="#protestan">Kristen Protestan</a>
+          <a href="#katolik">Katolik</a>
+          <a href="#hindu">Hindu</a>
+          <a href="#buddha">Buddha</a>
+          <a href="#khonghucu">Khonghucu</a>
+          <a href="#kesimpulan">Kesimpulan</a>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <h5 class="mb-3">Pembuat</h5>
+        <p class="text-soft small mb-2">
+          <strong>Habib Muzakki Piliang</strong><br>
+          Aspiring Front-End &amp; Full-Stack Developer
+        </p>
+        <div class="social-wrap">
+          <a class="social-btn" href="https://github.com/habibmuzakkipiliang" target="_blank" rel="noopener">GitHub</a>
+          <a class="social-btn" href="https://www.linkedin.com/in/habib-muzakki-piliang/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="social-btn" href="https://www.instagram.com/habib_muzakki_piliang/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr style="border-color:var(--border);margin:2rem 0 1rem;">
+
+    <div class="d-flex flex-wrap justify-content-between gap-2 text-soft small">
+      <span>© 2026 Jejak 6 Agama di Nusantara. Dibuat dengan ❤️ untuk toleransi Indonesia.</span>
+      <span>Dibangun dengan HTML5 + CSS3 + Bootstrap 5 (tanpa JavaScript).</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
