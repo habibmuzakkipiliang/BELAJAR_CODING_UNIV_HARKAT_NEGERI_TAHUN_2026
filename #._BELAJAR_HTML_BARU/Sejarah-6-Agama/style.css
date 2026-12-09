@@ -1,0 +1,824 @@
+/* =====================================================================
+   JEJAK 6 AGAMA DI NUSANTARA  —  style.css
+   ---------------------------------------------------------------------
+   Website sejarah + portofolio ini memakai:
+     - HTML murni (index.html)
+     - CSS murni  (file ini)
+     - Bootstrap 5 (hanya CSS, tanpa JavaScript)
+   ---------------------------------------------------------------------
+   CARA MENGEDIT CEPAT UNTUK PEMULA:
+   1) WARNA UTAMA  -> ubah --accent-1 / --accent-2 / --accent-3 di "html { }"
+   2) WARNA TEMA   -> blok "html:has(#t-dark:checked)"  = tema gelap
+                      blok "html:has(#t-light:checked)" = tema terang
+   3) JARAK & SUDUT-> ubah --radius, --gap, --shadow
+   4) FONT         -> ubah --font-sans
+   5) WARNA AGAMA  -> cari ".religion[data-accent=...]"
+   Semua bagian diberi komentar Bahasa Indonesia agar mudah dipahami.
+===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABEL TEMA (DESIGN TOKENS)
+   ---------------------------------------------------------------------
+   Kita memakai "CSS Variables" agar warna/jarak bisa diubah dari 1 tempat.
+   Tema default = TERANG. Tema GELAP menimpa variabel di bawah.
+===================================================================== */
+html {
+  /* --- Warna latar & permukaan --- */
+  --bg:        #f4f6fb;                       /* latar halaman            */
+  --bg-soft:   #eaeef7;                       /* latar blok lembut        */
+  --surface:   #ffffff;                       /* kartu / panel            */
+  --surface-2: #f7f9fd;                       /* panel lapis kedua        */
+
+  /* --- Warna teks --- */
+  --text:      #0c1526;                       /* teks utama               */
+  --muted:     #566780;                        /* teks sekunder            */
+  --heading:   #0a1120;                        /* judul                    */
+
+  /* --- Garis & bayangan --- */
+  --border:    rgba(12, 21, 38, .10);
+  --shadow-sm: 0 4px 14px rgba(12, 21, 38, .06);
+  --shadow:    0 14px 40px rgba(12, 21, 38, .10);
+
+  /* --- Identitas merek (aksen) --- */
+  --accent-1:  #7c3aed;                        /* ungu                     */
+  --accent-2:  #2563eb;                        /* biru                     */
+  --accent-3:  #06b6d4;                        /* sian                     */
+  --gold:      #c8912a;                        /* emas (kesan mewah)       */
+  --accent-grad: linear-gradient(120deg, var(--accent-1), var(--accent-2) 55%, var(--accent-3));
+
+  /* --- Header kaca (glassmorphism) --- */
+  --header-bg: rgba(255, 255, 255, .72);
+
+  /* --- Bentuk & jarak --- */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --radius:    18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --gap:       1.25rem;
+
+  /* --- Info ke browser: tema ini "terang" --- */
+  color-scheme: light;
+}
+
+/* =====================================================================
+   2. TIGA PILIHAN TEMA  (Otomatis / Terang / Gelap) — TANPA JAVASCRIPT
+   ---------------------------------------------------------------------
+   Cara kerja:
+   - Ada 3 <input type="radio"> di dalam <body> (lihat index.html).
+   - Kita pakai selektor CSS modern ":has()" untuk mengecek radio terpilih.
+   - "Otomatis" mengikuti pengaturan perangkat (prefers-color-scheme).
+===================================================================== */
+
+/* 2a. TEMA TERANG dipilih manual */
+html:has(#t-light:checked) {
+  --bg:        #f4f6fb;
+  --bg-soft:   #eaeef7;
+  --surface:   #ffffff;
+  --surface-2: #f7f9fd;
+  --text:      #0c1526;
+  --muted:     #566780;
+  --heading:   #0a1120;
+  --border:    rgba(12, 21, 38, .10);
+  --shadow-sm: 0 4px 14px rgba(12, 21, 38, .06);
+  --shadow:    0 14px 40px rgba(12, 21, 38, .10);
+  --header-bg: rgba(255, 255, 255, .72);
+  color-scheme: light;
+}
+
+/* 2b. TEMA GELAP dipilih manual */
+html:has(#t-dark:checked) {
+  --bg:        #060a14;
+  --bg-soft:   #0a1120;
+  --surface:   #0f1729;
+  --surface-2: #131d33;
+  --text:      #e7eefb;
+  --muted:     #9db0cb;
+  --heading:   #f4f8ff;
+  --border:    rgba(255, 255, 255, .10);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, .40);
+  --shadow:    0 18px 48px rgba(0, 0, 0, .55);
+  --gold:      #f0b64a;
+  --header-bg: rgba(8, 12, 22, .72);
+  color-scheme: dark;
+}
+
+/* 2c. TEMA OTOMATIS = ikut perangkat.
+   Jika perangkat memakai mode gelap DAN pengguna memilih "Otomatis",
+   variabel gelap otomatis dipakai. (Bisa ditimpa pilihan manual di atas.) */
+@media (prefers-color-scheme: dark) {
+  html:not(:has(#t-light:checked)):not(:has(#t-dark:checked)) {
+    --bg:        #060a14;
+    --bg-soft:   #0a1120;
+    --surface:   #0f1729;
+    --surface-2: #131d33;
+    --text:      #e7eefb;
+    --muted:     #9db0cb;
+    --heading:   #f4f8ff;
+    --border:    rgba(255, 255, 255, .10);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, .40);
+    --shadow:    0 18px 48px rgba(0, 0, 0, .55);
+    --gold:      #f0b64a;
+    --header-bg: rgba(8, 12, 22, .72);
+    color-scheme: dark;
+  }
+}
+
+
+/* =====================================================================
+   3. DASAR / RESET
+===================================================================== */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* tinggi offset agar judul tidak tertutup header yang melayang */
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 1rem;
+  overflow-x: hidden;
+  /* latar "aurora" halus agar terasa mewah namun tetap ringan */
+  background-image:
+    radial-gradient(60rem 40rem at 100% -10%, rgba(124, 58, 237, .10), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 10%, rgba(6, 182, 212, .10), transparent 60%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--heading);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+p { color: var(--text); }
+
+strong, b { color: var(--heading); font-weight: 700; }
+
+/* Teks sekunder */
+.text-soft { color: var(--muted) !important; }
+
+/* Pemilih teks */
+::selection { background: rgba(124, 58, 237, .25); }
+
+/* Bilah gulir (opsional, biar rapi) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+
+/* =====================================================================
+   4. UTILITAS UMUM
+===================================================================== */
+.section {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  position: relative;
+}
+.section + .section { border-top: 1px solid var(--border); }
+
+/* Judul kecil di atas judul besar ("eyebrow") */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 26%, transparent);
+  padding: .35rem .8rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+.eyebrow.gold {
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+/* Teks gradasi merek */
+.grad-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Kartu kaca */
+.card-soft {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.4rem 1.5rem;
+}
+
+/* Kartu dengan efek hover mengangkat (dipakai tombol/link besar) */
+.lift {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--border));
+}
+
+/* Lencana kecil */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .35rem .75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  white-space: nowrap;
+}
+.chip.grad {
+  background: var(--accent-grad);
+  color: #fff;
+  border: 0;
+}
+
+/* Tombol utama (Bootstrap outline base tetap dipakai, ini variasi) */
+.btn-brand {
+  background: var(--accent-grad);
+  color: #fff !important;
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: .7rem 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .28);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn-brand:hover { transform: translateY(-2px); text-decoration: none; box-shadow: 0 12px 30px rgba(37, 99, 235, .38); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: .7rem 1.4rem;
+  font-weight: 600;
+  transition: background .2s ease, transform .2s ease;
+}
+.btn-ghost:hover { background: var(--surface-2); transform: translateY(-2px); text-decoration: none; }
+
+
+/* =====================================================================
+   5. HEADER / NAVIGASI  (sticky + kaca)
+===================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 68px;
+  flex-wrap: wrap;
+}
+
+/* Logo / merek */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 800;
+  color: var(--heading);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-grad);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .35);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; font-size: 1rem; }
+.brand-text small { font-size: .68rem; color: var(--muted); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Menu utama */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-left: auto;
+  list-style: none;
+}
+.nav-menu a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .92rem;
+  padding: .5rem .7rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: color .2s ease, background .2s ease;
+}
+.nav-menu a:hover { color: var(--heading); background: var(--surface-2); text-decoration: none; }
+
+/* Tombol menu (mobile) */
+.nav-toggle { display: none; }
+.nav-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: .4rem;
+  margin-left: auto;
+  padding: .45rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--heading);
+}
+
+/* Tombol pengubah tema (segmented control) */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .25rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.theme-switch > label {
+  cursor: pointer;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: .35rem .7rem;
+  border-radius: var(--radius-pill);
+  transition: background .2s ease, color .2s ease;
+  user-select: none;
+}
+.theme-switch > label:hover { color: var(--heading); }
+/* Radio asli disembunyikan tetapi tetap ada (untuk :has()) */
+.theme-input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+/* Sorot label sesuai tema yang aktif */
+html:has(#t-auto:checked)  .theme-switch label[for="t-auto"],
+html:has(#t-light:checked) .theme-switch label[for="t-light"],
+html:has(#t-dark:checked)  .theme-switch label[for="t-dark"] {
+  background: var(--accent-grad);
+  color: #fff;
+}
+
+
+/* =====================================================================
+   6. HERO (Bagian pembuka)
+===================================================================== */
+.hero {
+  position: relative;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  overflow: hidden;
+}
+.hero::before {
+  /* lingkaran cahaya lembut di belakang judul */
+  content: "";
+  position: absolute;
+  inset: auto -10% 20% -10%;
+  height: 60%;
+  background: var(--accent-grad);
+  opacity: .10;
+  filter: blur(80px);
+  border-radius: 50%;
+  z-index: 0;
+}
+.hero > .container { position: relative; z-index: 1; }
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  margin-bottom: 1rem;
+}
+.hero .lead {
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  color: var(--muted);
+  max-width: 60ch;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+
+/* Kartu statistik di hero */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+.stat b {
+  display: block;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+.stat span { font-size: .85rem; color: var(--muted); font-weight: 600; }
+
+
+/* =====================================================================
+   7. KARTU AGAMA (dengan warna aksen per-agama)
+===================================================================== */
+.religion {
+  --accent: var(--accent-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+  border-top: 4px solid var(--accent);
+  scroll-margin-top: 96px;
+}
+/* Warna aksen tiap agama (disesuaikan dengan tradisi masing-masing) */
+.religion[data-accent="islam"]     { --accent: #16a34a; }
+.religion[data-accent="protestan"] { --accent: #2563eb; }
+.religion[data-accent="katolik"]   { --accent: #7c3aed; }
+.religion[data-accent="hindu"]     { --accent: #ea580c; }
+.religion[data-accent="buddha"]    { --accent: #d97706; }
+.religion[data-accent="khonghucu"] { --accent: #dc2626; }
+
+.religion-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: .6rem; }
+.religion-num {
+  flex: 0 0 auto;
+  width: 54px; height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.religion h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 0; }
+.religion .religion-sub { color: var(--muted); font-size: .92rem; margin: .15rem 0 0; }
+
+/* Judul sub-bagian di dalam kartu agama */
+.sub-head {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--heading);
+  margin: 1.6rem 0 .7rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px dashed var(--border);
+}
+.sub-head::before {
+  content: "";
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+/* Daftar bernomor rapi */
+.list-num { counter-reset: li; list-style: none; padding-left: 0; margin: 0; }
+.list-num > li {
+  position: relative;
+  padding-left: 2.4rem;
+  margin-bottom: .6rem;
+}
+.list-num > li::before {
+  counter-increment: li;
+  content: counter(li);
+  position: absolute;
+  left: 0; top: .15rem;
+  width: 1.7rem; height: 1.7rem;
+  display: grid; place-items: center;
+  font-size: .78rem; font-weight: 800; color: #fff;
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+/* Daftar centang (untuk ciri fisik dsb.) */
+.list-check { list-style: none; padding-left: 0; margin: 0; }
+.list-check > li {
+  position: relative;
+  padding-left: 1.9rem;
+  margin-bottom: .55rem;
+}
+.list-check > li::before {
+  content: "✓";
+  position: absolute;
+  left: 0; top: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Kotak catatan / highlight di dalam kartu */
+.note {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+}
+
+
+/* =====================================================================
+   8. DETAILS / ACCORDION  (buka-tutup TANPA JavaScript)
+===================================================================== */
+details.accordion-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  margin-top: 1rem;
+  overflow: hidden;
+}
+details.accordion-box > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: .85rem 1.1rem;
+  font-weight: 700;
+  color: var(--heading);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  user-select: none;
+}
+details.accordion-box > summary::-webkit-details-marker { display: none; }
+details.accordion-box > summary::after {
+  content: "＋";
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--accent);
+  transition: transform .2s ease;
+}
+details.accordion-box[open] > summary::after { content: "－"; }
+details.accordion-box > summary:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+details.accordion-box .accordion-body {
+  padding: .4rem 1.1rem 1.1rem;
+}
+
+
+/* =====================================================================
+   9. DEMOGRAFI (bilah progres)
+===================================================================== */
+.demo-row { margin-bottom: 1rem; }
+.demo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: .35rem;
+  font-size: .92rem;
+}
+.demo-top strong { font-weight: 700; }
+.demo-top span { color: var(--muted); font-size: .84rem; }
+.demo-bar {
+  height: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.demo-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  min-width: 6px;
+  transition: width .4s ease;
+}
+
+
+/* =====================================================================
+   10. DAFTAR ISI (kartu 6 agama)
+===================================================================== */
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--gap);
+}
+.toc-card {
+  --accent: var(--accent-2);
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+.toc-card:hover { text-decoration: none; }
+.toc-card .toc-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 1.3rem;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+.toc-card b { display: block; color: var(--heading); font-size: 1rem; }
+.toc-card small { color: var(--muted); font-size: .82rem; }
+.toc-card[data-accent="islam"]     { --accent: #16a34a; }
+.toc-card[data-accent="protestan"] { --accent: #2563eb; }
+.toc-card[data-accent="katolik"]   { --accent: #7c3aed; }
+.toc-card[data-accent="hindu"]     { --accent: #ea580c; }
+.toc-card[data-accent="buddha"]    { --accent: #d97706; }
+.toc-card[data-accent="khonghucu"] { --accent: #dc2626; }
+
+
+/* =====================================================================
+   11. PROFIL PEMBUAT / PORTOFOLIO
+===================================================================== */
+.profile-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.4rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  box-shadow: var(--shadow);
+}
+/* Avatar monogram (tanpa gambar → lebih cepat & ringan) */
+.avatar {
+  width: 104px; height: 104px;
+  border-radius: 26px;
+  display: grid; place-items: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent-grad);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, .35);
+  flex: 0 0 auto;
+}
+.profile-card h2 { margin: 0; font-size: clamp(1.4rem, 3.4vw, 2.1rem); }
+.profile-card .role { color: var(--accent-2); font-weight: 700; margin: .2rem 0 .6rem; }
+.profile-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+/* Tabel biodata ringkas */
+.bio-list { list-style: none; margin: 0; padding: 0; }
+.bio-list li {
+  display: flex;
+  gap: .6rem;
+  padding: .55rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: .94rem;
+}
+.bio-list li:last-child { border-bottom: 0; }
+.bio-list li b { flex: 0 0 42%; color: var(--heading); }
+
+/* Grid portofolio */
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--gap);
+}
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-decoration: none;
+  height: 100%;
+}
+.link-card:hover { text-decoration: none; }
+.link-card .lc-tag {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.link-card b { color: var(--heading); font-size: .98rem; line-height: 1.4; }
+.link-card span { color: var(--muted); font-size: .85rem; }
+
+/* Kelompok chip teknologi */
+.chip-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+
+/* =====================================================================
+   12. FOOTER
+===================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  padding-block: 2.5rem;
+  margin-top: 2rem;
+}
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--heading); }
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+
+/* Tombol sosial */
+.social-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .86rem;
+  font-weight: 600;
+  padding: .5rem .9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.social-btn:hover { transform: translateY(-2px); text-decoration: none; border-color: var(--accent-2); }
+
+
+/* =====================================================================
+   13. RESPONSIF (HP & tablet)
+===================================================================== */
+@media (max-width: 991.98px) {
+  /* Menu berubah menjadi panel drop-down (buka-tutup via CSS) */
+  .nav-menu {
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .15rem;
+    display: none;
+    margin: .4rem 0 .6rem;
+    padding: .6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-toggle:checked ~ .nav-menu { display: flex; }
+  .nav-toggle-btn { display: inline-flex; }
+  .theme-switch { order: 2; }
+}
+
+@media (max-width: 575.98px) {
+  body { font-size: .96rem; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .profile-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .bio-list li { flex-direction: column; gap: .1rem; }
+  .bio-list li b { flex-basis: auto; }
+  .brand-text { font-size: .92rem; }
+  .theme-switch > label { padding: .3rem .55rem; font-size: .72rem; }
+}
+
+
+/* =====================================================================
+   14. AKSESIBILITAS & CETAK
+===================================================================== */
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Mode cetak (Ctrl+P) menjadi rapi */
+@media print {
+  .site-header, .hero-actions, .theme-switch, .social-wrap { display: none !important; }
+  body { background: #fff; }
+  .religion, .card-soft, .profile-card { box-shadow: none; }
+}
