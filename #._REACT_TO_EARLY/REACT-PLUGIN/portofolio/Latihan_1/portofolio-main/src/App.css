@@ -1,0 +1,195 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Silkscreen", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #f4f0e6;
+  background: #14142b;
+}
+
+a { color: #5ee8a6; }
+
+h1, h2, h3 { line-height: 1.3; }
+
+p { margin-bottom: 16px; }
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.site-header {
+  background: #1f1f3a;
+  border-bottom: 4px solid #e6edf4;
+}
+
+.header-isi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffd23f;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  list-style: none;
+}
+
+.menu a {
+  color: #f4f0e6;
+  text-decoration: none; 
+}
+
+.menu a:hover,
+.menu a:focus-visible { color: #ffd23f; }
+
+/* Hero */
+.hero {
+  padding-top: 96px;
+  padding-bottom: 64px;
+  border-bottom: 4px solid #f4f0e6;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #ffd23f;
+  margin-bottom: 24px;
+}
+
+.lead {
+  max-width: 40ch;
+  color: #c9c6d9;
+}
+
+/* Layout utama */
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.layout > * { min-width: 0; }
+
+section { margin-bottom: 64px; }
+
+h2 {
+  font-size: 2rem;
+  color: #5ee8a6;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: #ffd23f;
+  margin-bottom: 12px;
+}
+
+/* Kotak bergaris dengan bayangan keras */
+.panel {
+  background: #24243f;
+  border: 4px solid #f4f0e6;
+  box-shadow: 8px 8px 0 #000;
+  padding: 24px;
+}
+
+/* Tentang */
+.avatar {
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  background: #5ee8a6;
+  color: #14142b;
+  border: 4px solid #f4f0e6;
+  box-shadow: 8px 8px 0 #000;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* Skill */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.skills li {
+  padding: 8px 16px;
+  background: #24243f;
+  border: 4px solid #f4f0e6;
+  box-shadow: 4px 4px 0 #000;
+}
+
+/* Kontak */
+.button {
+    display: inline-block;
+    max-width: 100%;
+    padding: 16px 24px;
+    background: #ffd23f;
+    color: #14142b;
+    border: 4px solid #f4f0e6;
+    box-shadow: 4px 4px 0 #000;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+}
+
+.button:hover,
+.button:focus-visible { background: #5ee8a6; }
+
+/* Aside */
+.links { list-style: none; }
+
+.links li { margin-bottom: 12px; }
+
+/* Footer */
+.site-footer {
+  background: #1f1f3a;
+  border-top: 4px solid #f4f0e6;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  color: #c9c6d9;
+}
+
+.site-footer p { margin-bottom: 0; }
+
+/* Responsif */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
