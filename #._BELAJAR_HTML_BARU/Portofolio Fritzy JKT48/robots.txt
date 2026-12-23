@@ -1,0 +1,15 @@
+# robots.txt — Portofolio Fritzy JKT48
+# Dibuat oleh Habib Muzakki Piliang
+
+User-agent: *
+Allow: /
+Allow: /assets/
+
+# Catatan: jangan blokir /assets/ — foto (og:image, ImageObject) dan CSS
+# harus dapat di-crawl agar tampil di Google Images & rendering benar.
+
+# Sitemap
+Sitemap: https://website-portofolio-fritzy-jkt48.vercel.app/sitemap.xml
+
+# Crawl-delay opsional (hanya untuk bot yang menghormati)
+Crawl-delay: 1
