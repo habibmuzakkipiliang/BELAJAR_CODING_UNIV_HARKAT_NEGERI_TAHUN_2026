@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://website-portofolio-sejarah-tiga-negara-china-tiongkok.vercel.app/sitemap.xml
